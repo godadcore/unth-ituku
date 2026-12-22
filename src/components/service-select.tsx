@@ -33,9 +33,11 @@ export function ServiceSelect({
     if (!button) return;
     const rect = button.getBoundingClientRect();
     const gap = 8;
-    const spaceBelow = window.innerHeight - rect.bottom - gap - 12;
+    const footer = document.querySelector(".footer-card");
+    const floor = footer ? Math.min(window.innerHeight, footer.getBoundingClientRect().top) : window.innerHeight;
+    const spaceBelow = floor - rect.bottom - gap - 12;
     const spaceAbove = rect.top - gap - 12;
-    const openUp = spaceBelow < 196 && spaceAbove > spaceBelow;
+    const openUp = spaceBelow < 328 && spaceAbove > spaceBelow;
     const maxHeight = Math.max(148, Math.min(320, openUp ? spaceAbove : spaceBelow));
     setBox({
       left: Math.max(12, Math.min(rect.left, window.innerWidth - Math.min(rect.width, window.innerWidth - 24) - 12)),
