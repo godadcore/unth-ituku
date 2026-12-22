@@ -22,6 +22,88 @@ export const nav = [
   { href: "/contact", label: "Contact" },
 ];
 
+export const navMenus: Record<string, { href: string; label: string }[]> = {
+  "/about": [
+    { href: "/about", label: "About UNTH" },
+    { href: "/about#history", label: "History" },
+    { href: "/about#milestones", label: "Milestones" },
+    { href: "/about#mission", label: "Mission and values" },
+    { href: "/administration", label: "Leadership" },
+    { href: "/about#gallery", label: "Photo gallery" },
+  ],
+  "/administration": [
+    { href: "/administration", label: "Administration" },
+    { href: "/administration#leadership", label: "Leadership team" },
+    { href: "/administration#heads", label: "Heads of department" },
+    { href: "/administration#units", label: "Hospital units" },
+  ],
+  "/services": [
+    { href: "/services", label: "All services" },
+    { href: "/services/emergency", label: "Emergency" },
+    { href: "/services/cardiothoracic", label: "Cardiothoracic centre" },
+    { href: "/services/ophthalmology", label: "Ophthalmology" },
+    { href: "/services/paediatrics", label: "Paediatrics" },
+    { href: "/patients", label: "Patients" },
+  ],
+  "/training": [
+    { href: "/training", label: "All programmes" },
+    { href: "/training#nursing", label: "School of Nursing" },
+    { href: "/training#midwifery", label: "Midwifery" },
+    { href: "/training#cardiothoracic", label: "Cardiothoracic Nursing" },
+    { href: "/training#community", label: "Community Health" },
+  ],
+};
+
+export const departmentHeads = [
+  { role: "Emergency Medicine", name: "Prof. Tagbo Oguonu" },
+  { role: "Anaesthesia", name: "Dr. Onyekulu" },
+  { role: "CSSD", name: "Apiakason J. I." },
+  { role: "Chemical Pathology", name: "Dr. Nnakeyi I." },
+  { role: "Community Medicine", name: "Prof. Nwobi Emmanuel" },
+  { role: "Preventive Dentistry", name: "Prof. Abigail Ezi Akaji" },
+  { role: "Haematology and Immunology", name: "Dr. Oge Ugwu" },
+  { role: "Medical Records", name: "Mr. Aliche Michael" },
+  { role: "Medical Social Works", name: "Nnagbo Joy N." },
+  { role: "Medicine", name: "Prof. Chinwe Chukwuka" },
+  { role: "Microbiology", name: "Dr. S. O. Ebede" },
+  { role: "Morbid Anatomy", name: "Dr. F. I Ukekwe" },
+  { role: "Surgery", name: "Prof. N. Ezemba" },
+  { role: "Ophthalmology", name: "Prof. A. E. Aghaji" },
+  { role: "Otolaryngology", name: "Dr. Akpe James" },
+  { role: "Physiotherapy", name: "Mrs. Chinwe Obiekwe" },
+  { role: "Post Graduate Studies", name: "Prof. Cyril Dim" },
+  { role: "Dermatology", name: "Dr. Uche R. Ojinmah" },
+  { role: "Family Medicine", name: "Dr. Mrs. Chioma Ume" },
+  { role: "Health Visiting Unit", name: "Dr. (Mrs) Ezeala Adikaibe" },
+  { role: "Institute of Child Health", name: "Prof. Okafor Henrietta" },
+  { role: "Paediatrics", name: "Rev. Prof. Samuel Uwaezuoke" },
+  { role: "Pharmacy", name: "Pharm. Mrs. Chinelo Ozumba" },
+  { role: "ICT Unit", name: "Mr. Ifechukwu Ezeani" },
+];
+
+export const adminUnits = [
+  {
+    title: "Tenders Unit",
+    copy: "An arm of the Director of Administration’s office. It runs competitive tendering under the Public Procurement Act 2007. Needs come from user departments, are reviewed by the Procurement Planning Committee, and go to the Tenders Board before an award.",
+  },
+  {
+    title: "Works Unit",
+    copy: "Maintains hospital infrastructure and utilities, including power, water, transport, roads, buildings, sewage, and communication. Its work also covers the old site, the outposts at Obukpa, Abagana, and Isuochi, and the clinic at the Federal Secretariat in Enugu.",
+  },
+  {
+    title: "Health Visiting Unit",
+    copy: "Sits in Community Medicine. The hospital describes its work as health education, counselling, community outreach, immunization, school health, and home visits for continuity of care.",
+  },
+  {
+    title: "Projects and Partnerships Management Office",
+    copy: "Created under the Chief Medical Director to review project ideas, manage approved projects, check need requests, and support planning and partnerships across the hospital.",
+  },
+  {
+    title: "Legal Unit",
+    copy: "The hospital lists civil litigation, criminal litigation, medico-legal work, drafting and conveyancing, staff matters, industrial relations, security, and administration.",
+  },
+];
+
 export const films = {
   welcome: { id: "ziBZ1awUcZg", title: "CMD's Welcome address - UNTH" },
   story: { id: "0rGH3NjcwjY", title: "Service to Humanity - The UNTH Story" },

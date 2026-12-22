@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { expandedManagement, leaders } from "@/lib/content";
+import { adminUnits, departmentHeads, expandedManagement, leaders } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Administration",
@@ -37,17 +37,52 @@ export default function AdministrationPage() {
         </div>
       </section>
 
-      <section className="leader-grid">
+      <section className="soft-card" id="cmd">
+        <p className="kicker">Chief Medical Director</p>
+        <h2 style={{ margin: "10px 0 0", fontSize: "clamp(28px, 4vw, 40px)" }}>Prof. Obinna Onodugo</h2>
+        <p className="muted">
+          The hospital profile says he holds an MBBS, membership and fellowship of the West African College of Physicians, an MBA, and a fellowship in public administration. Before becoming Chief Medical Director he was a lecturer and consultant nephrologist with the College of Medicine of the University of Nigeria and UNTH.
+        </p>
+        <p className="muted">
+          He previously served as Chairman, Medical Advisory Committee, and as Director of Clinical Services. The profile says his aim is for UNTH Ituku-Ozalla to become the best in West Africa.
+        </p>
+      </section>
+
+      <section className="leader-grid" id="leadership">
         {leaders.map((person) => (
           <LeaderCard key={person.role} role={person.role} name={person.name} />
         ))}
       </section>
 
-      <section className="section">
-        <h2 style={{ fontSize: "clamp(32px, 4vw, 44px)", color: "white", margin: 0 }}>Expanded management</h2>
+      <section className="section" id="management">
+        <h2 style={{ fontSize: "clamp(32px, 4vw, 44px)", color: "white", margin: 0 }}>Management team</h2>
         <div className="leader-grid" style={{ marginTop: 16 }}>
           {expandedManagement.map((person) => (
             <LeaderCard key={person.role} role={person.role} name={person.name} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="heads">
+        <h2 style={{ fontSize: "clamp(32px, 4vw, 44px)", color: "white", margin: 0 }}>Heads of department</h2>
+        <p style={{ color: "white", margin: "10px 0 0", maxWidth: "62ch" }}>
+          These names come from the hospital heads of department page. Offices left blank on that page are not given a name here.
+        </p>
+        <div className="leader-grid" style={{ marginTop: 16 }}>
+          {departmentHeads.map((person) => (
+            <LeaderCard key={person.role} role={person.role} name={person.name} />
+          ))}
+        </div>
+      </section>
+
+      <section className="section" id="units" style={{ paddingBottom: 8 }}>
+        <h2 style={{ fontSize: "clamp(32px, 4vw, 44px)", color: "white", margin: 0 }}>Administration units</h2>
+        <div className="leader-grid" style={{ marginTop: 16 }}>
+          {adminUnits.map((unit) => (
+            <article key={unit.title} className="soft-card">
+              <h3 style={{ margin: 0, fontSize: 26 }}>{unit.title}</h3>
+              <p className="muted" style={{ margin: "10px 0 0" }}>{unit.copy}</p>
+            </article>
           ))}
         </div>
       </section>

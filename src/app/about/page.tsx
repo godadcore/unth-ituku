@@ -114,11 +114,11 @@ export default function AboutPage() {
         ))}
       </section>
 
-      <section className="section" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+      <section className="section" id="mission" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
         <Reveal>
           <article className="soft-card">
             <h2 style={{ fontSize: "clamp(30px, 4vw, 42px)", margin: 0 }}>Mission, vision, and core values.</h2>
-            <p className="muted" style={{ marginTop: 16 }}>
+            <p className="muted" id="vision" style={{ marginTop: 16 }}>
               Mission: we provide quality training, research and specialist healthcare for our clients in a friendly environment with excellence in cardiothoracic services.
             </p>
             <p className="muted">
@@ -127,7 +127,7 @@ export default function AboutPage() {
           </article>
         </Reveal>
         <Reveal>
-          <div className="soft-card">
+          <div className="soft-card" id="values">
             <p className="kicker">Core values</p>
             <ul style={{ listStyle: "none", padding: 0, margin: "16px 0 0", display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10 }}>
               {values.map((value) => (

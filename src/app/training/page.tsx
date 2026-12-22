@@ -8,6 +8,19 @@ export const metadata: Metadata = {
   description: "Schools and training programmes at the University of Nigeria Teaching Hospital.",
 };
 
+const schoolIds: Record<string, string> = {
+  "School of Nursing": "nursing",
+  "School of Biomedical Technology": "biomedical",
+  "Medical Records": "records",
+  "Medical Laboratory Science": "laboratory",
+  "School of Midwifery": "midwifery",
+  "Cardiothoracic Nursing": "cardiothoracic",
+  "Post Basic Ophthalmic Nursing": "ophthalmic",
+  "Nurse Anaesthetist Programme": "anaesthesia",
+  "Peri-operative Nursing": "perioperative",
+  "Community Health Officers": "community",
+};
+
 const historyProgrammes = [
   "School of Nursing",
   "Midwifery",
@@ -48,7 +61,7 @@ export default function TrainingPage() {
       <section className="section" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
         {schools.map((school) => (
           <Reveal key={school.name}>
-            <article className="soft-card">
+            <article className="soft-card" id={schoolIds[school.name]}>
               <h2 style={{ margin: 0, fontSize: 28 }}>{school.name}</h2>
               <p className="muted" style={{ margin: "12px 0 0" }}>{school.copy}</p>
             </article>

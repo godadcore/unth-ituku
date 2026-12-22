@@ -4,11 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { hospital, nav } from "@/lib/content";
+import { hospital, nav, navMenus } from "@/lib/content";
 
 export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [menu, setMenu] = useState<string | null>(null);
+  const [mobileGroup, setMobileGroup] = useState<string | null>(null);
   const links = nav.filter((item) => item.href !== "/" && item.href !== "/contact");
 
   useEffect(() => {
@@ -18,9 +20,17 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
     };
   }, [open]);
 
+  function closeMobile() {
+    setOpen(false);
+    setMobileGroup(null);
+  }
+
   return (
     <>
-      <header className={`site-header ${embedded ? "is-embedded" : ""}`}>
+      <header
+        className={`site-header ${embedded ? "is-embedded" : ""}`}
+        onMouseLeave={() => setMenu(null)}
+      >
         <div className="site-header-inner">
           <Link href="/" className="brand-lockup">
             <span className="brand-mark">
@@ -33,41 +43,75 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
           </Link>
 
           <nav className="desktop-nav" aria-label="Primary">
-            {links.map((item) => {
-              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+            {links.map((item, index) => {
+              const linksForItem = navMenus[item.href];
+              const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+              if (!linksForItem) {
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={active ? "is-active" : ""}
+                    onMouseEnter={() => setMenu(null)}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              }
               return (
-                <Link key={item.href} href={item.href} className={active ? "is-active" : ""}>
-                  {item.label}
-                </Link>
+                <div
+                  key={item.href}
+                  className={`nav-item ${index > 2 ? "is-end" : ""}`}
+                  onMouseEnter={() => setMenu(item.href)}
+                >
+                  <button
+                    type="button"
+                    className={`nav-trigger ${active || menu === item.href ? "is-active" : ""}`}
+                    aria-expanded={menu === item.href}
+                    onClick={() => setMenu(item.href)}
+                  >
+                    {item.label}
+                  </button>
+                  {menu === item.href ? (
+                    <div className="nav-drop">
+                      {linksForItem.map((link) => (
+                        <Link key={link.href + link.label} href={link.href} onClick={() => setMenu(null)}>
+                          {link.label}
+                        </Link>
+                      ))}
+                    </div>
+                  ) : null}
+                </div>
               );
             })}
           </nav>
 
           <div className="header-actions">
-            <Link href="/contact" className="header-contact">
+            <Link href="/contact" className="header-contact" onMouseEnter={() => setMenu(null)}>
               Contact
             </Link>
             <button
               type="button"
-              className={`menu-toggle ${open ? "is-open" : ""}`}
+              className="menu-toggle"
               aria-expanded={open}
               aria-controls="mobile-nav"
-              onClick={() => setOpen((value) => !value)}
+              onClick={() => setOpen(true)}
             >
-              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+              <span className="sr-only">Open menu</span>
               <i aria-hidden />
               <i aria-hidden />
             </button>
           </div>
         </div>
+
       </header>
 
       {open ? (
         <>
-          <button type="button" className="menu-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />
+          <button type="button" className="menu-backdrop" aria-label="Close menu" onClick={closeMobile} />
           <div className="mobile-sheet" id="mobile-nav">
             <div className="mobile-sheet-top">
-              <Link href="/" className="brand-lockup" onClick={() => setOpen(false)}>
+              <Link href="/" className="brand-lockup" onClick={closeMobile}>
                 <span className="brand-mark">
                   <Image src="/brand/unth-logo.png" alt="" width={40} height={37} />
                 </span>
@@ -76,19 +120,46 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
                   <em>Ituku-Ozalla</em>
                 </span>
               </Link>
-              <button type="button" className="menu-toggle is-open" onClick={() => setOpen(false)} style={{ color: "white", display: "grid" }}>
+              <button type="button" className="menu-close" onClick={closeMobile}>
                 <span className="sr-only">Close menu</span>
-                <i aria-hidden />
-                <i aria-hidden />
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
               </button>
             </div>
             <nav aria-label="Mobile">
-              {nav.map((item) => (
-                <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
-                  {item.label}
-                </Link>
-              ))}
-              <Link href="/patients" onClick={() => setOpen(false)}>
+              {nav.map((item) => {
+                const linksForItem = navMenus[item.href];
+                if (!linksForItem) {
+                  return (
+                    <Link key={item.href} href={item.href} onClick={closeMobile}>
+                      {item.label}
+                    </Link>
+                  );
+                }
+                const expanded = mobileGroup === item.href;
+                return (
+                  <div key={item.href} className="mobile-group">
+                    <button
+                      type="button"
+                      aria-expanded={expanded}
+                      onClick={() => setMobileGroup((current) => (current === item.href ? null : item.href))}
+                    >
+                      {item.label}
+                    </button>
+                    {expanded ? (
+                      <div className="mobile-submenu">
+                        {linksForItem.map((link) => (
+                          <Link key={link.href + link.label} href={link.href} onClick={closeMobile}>
+                            {link.label}
+                          </Link>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                );
+              })}
+              <Link href="/patients" onClick={closeMobile}>
                 Patients
               </Link>
             </nav>
