@@ -2,7 +2,7 @@
 
 A multi-page website concept for the University of Nigeria Teaching Hospital, Ituku-Ozalla, Enugu.
 
-The site uses the hospital crest, the hospital green, photographs published by UNTH, and facts from the hospital's own pages. The hero mark is a particle field drawn in the page. Move the pointer across it and the particles scatter, then settle back.
+The site uses the hospital crest, the hospital green, photographs published by UNTH, and facts from the hospital's own pages. Service marks and the hero seal are drawn for this concept. Move the pointer across the green margin and the particles scatter, then settle back.
 
 This is unofficial work. It is not the hospital's live website.
 

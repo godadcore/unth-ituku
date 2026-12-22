@@ -43,7 +43,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="section" style={{ paddingBottom: 12 }}>
-        <h2 style={{ fontSize: "clamp(32px, 4vw, 46px)", color: "white", margin: 0 }}>Departments named by the hospital</h2>
+        <h2 style={{ fontSize: "clamp(32px, 4vw, 46px)", color: "var(--green-deep)", margin: 0 }}>Departments named by the hospital</h2>
         <div className="chip-row">
           {departments.map((department) => (
             <span key={department} className="chip">

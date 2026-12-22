@@ -27,7 +27,7 @@ async function ServiceDetail({ params }: { params: Promise<{ slug: string }> }) 
   return (
     <main className="site-shell">
       <p style={{ margin: "18px 0 0" }}>
-        <Link href="/services" style={{ color: "white", fontWeight: 650, textDecoration: "none" }}>
+        <Link href="/services" style={{ color: "var(--green)", fontWeight: 650, textDecoration: "none" }}>
           All services
         </Link>
       </p>
