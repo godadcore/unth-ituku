@@ -4,37 +4,37 @@ import { hospital, nav } from "@/lib/content";
 
 export function SiteFooter() {
   return (
-    <footer className="site-shell site-footer">
+    <footer className="board-card footer-card">
       <div className="footer-panel">
         <div>
           <span className="brand-mark">
             <Image src="/brand/unth-logo.png" alt="UNTH crest" width={40} height={37} />
           </span>
-          <p className="display" style={{ fontSize: 32, margin: "16px 0 8px" }}>
+          <p className="display" style={{ fontSize: 28, margin: "16px 0 8px" }}>
             Service to humanity.
           </p>
-          <p style={{ margin: 0, color: "rgba(255,255,255,0.72)", lineHeight: 1.6 }}>
+          <p style={{ margin: 0, color: "rgba(255,255,255,0.78)", lineHeight: 1.6 }}>
             {hospital.name}, {hospital.place}.
           </p>
         </div>
-        <div style={{ display: "grid", gap: 8, alignContent: "start" }}>
+        <div className="footer-links">
           {nav.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
         </div>
-        <div style={{ color: "rgba(255,255,255,0.8)", lineHeight: 1.8 }}>
-          <p style={{ margin: 0 }}>{hospital.address}</p>
-          <p style={{ margin: 0 }}>
-            <a href={hospital.phoneHref}>{hospital.phoneDisplay}</a>
-          </p>
-          <p style={{ margin: 0 }}>
-            <a href={`mailto:${hospital.email}`}>{hospital.email}</a>
-          </p>
-          <p style={{ marginTop: 18, fontSize: 12, color: "rgba(255,255,255,0.55)" }}>
-            Website concept. Designed and built by Bodunde Emmanuel.
-          </p>
+        <div className="footer-meta">
+          <p className="footer-label">Contact</p>
+          <p>{hospital.phoneDisplay}</p>
+          <p>{hospital.email}</p>
+          <p>Ituku-Ozalla, Enugu</p>
+        </div>
+        <div className="footer-meta">
+          <p className="footer-label">Emergency</p>
+          <p>Open 24 hours, Monday to Sunday.</p>
+          <p>Clinic times are confirmed by the hospital.</p>
+          <p className="footer-credit">Website concept. Designed and built by Bodunde Emmanuel.</p>
         </div>
       </div>
     </footer>

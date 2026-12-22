@@ -2,7 +2,7 @@
 
 A multi-page website concept for the University of Nigeria Teaching Hospital, Ituku-Ozalla, Enugu.
 
-The site uses the hospital crest, the hospital green, photographs published by UNTH, and facts from the hospital's own pages. Service marks and the hero seal are drawn for this concept. Move the pointer across the green margin and the particles scatter, then settle back.
+The layout follows a card-on-canvas board: each section sits in its own white card on a blue field. The navigation sits inside the opening card. The hospital crest, photographs published by UNTH, and facts from the hospital's own pages stay in place. The glass cross, heart, eye, and tooth are illustration assets made for this concept.
 
 This is unofficial work. It is not the hospital's live website.
 
@@ -26,6 +26,6 @@ npm run dev -- -H 127.0.0.1 -p 4317
 
 Open `http://127.0.0.1:4317`.
 
-Emergency details on the concept match the hospital site: 0703 132 2008, open 24 hours. The contact form opens an email. It does not book a clinic slot.
+Emergency details on the concept match the hospital site: 0703 132 2008, open 24 hours. The contact form opens an email. It does not book a clinic slot. The visit guide uses published next steps only. It does not estimate a fee.
 
 Designed and built by Bodunde Emmanuel.

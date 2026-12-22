@@ -60,7 +60,7 @@ export default function AboutPage() {
       </section>
 
       <section className="section">
-        <h2 style={{ fontSize: "clamp(34px, 4vw, 48px)", color: "var(--green-deep)", margin: 0 }}>Milestones</h2>
+        <h2 style={{ fontSize: "clamp(34px, 4vw, 48px)", color: "white", margin: 0 }}>Milestones</h2>
         <div className="stack" style={{ marginTop: 16 }}>
           {milestones.map(([year, copy]) => (
             <Reveal key={year}>

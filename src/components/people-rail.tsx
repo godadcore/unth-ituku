@@ -41,10 +41,11 @@ export function PeopleRail() {
   const visible = [0, 1, 2].map((offset) => people[(index + offset) % people.length]);
 
   return (
-    <div>
+    <div className="people-stage">
       <div className="people-rail">
         {visible.map((person) => (
           <article key={person.label} className="person-card">
+            <span className="person-chip">{person.label}</span>
             <div className="person-photo">
               <Image src={person.image} alt={person.alt} fill sizes="280px" />
             </div>

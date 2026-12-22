@@ -1,7 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
-import { hospital } from "@/lib/content";
+import { hospital, services } from "@/lib/content";
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -11,52 +11,52 @@ export function ContactForm() {
     const form = new FormData(event.currentTarget);
     const name = String(form.get("name") || "").trim();
     const phone = String(form.get("phone") || "").trim();
+    const service = String(form.get("service") || "").trim();
     const message = String(form.get("message") || "").trim();
     const subject = encodeURIComponent(`Website message from ${name || "a visitor"}`);
-    const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\n\n${message}`);
+    const body = encodeURIComponent(`Name: ${name}\nPhone: ${phone}\nService: ${service}\n\n${message}`);
     window.location.href = `mailto:${hospital.email}?subject=${subject}&body=${body}`;
     setSent(true);
   }
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-4">
-      <label className="grid gap-2 text-sm">
-        Your name
-        <input
-          required
-          name="name"
-          className="h-12 rounded-2xl border border-[#d7e6da] bg-[#f7faf7] px-4 outline-none focus:border-[#166719]"
-        />
+    <form onSubmit={onSubmit} className="contact-form">
+      <label>
+        <span className="sr-only">Your name</span>
+        <input required name="name" placeholder="Enter your name" />
       </label>
-      <label className="grid gap-2 text-sm">
-        Phone
-        <input
-          required
-          name="phone"
-          className="h-12 rounded-2xl border border-[#d7e6da] bg-[#f7faf7] px-4 outline-none focus:border-[#166719]"
-        />
+      <label>
+        <span className="sr-only">Phone</span>
+        <input required name="phone" placeholder="Enter your phone number" />
       </label>
-      <label className="grid gap-2 text-sm">
-        Message
-        <textarea
-          required
-          name="message"
-          rows={5}
-          className="rounded-2xl border border-[#d7e6da] bg-white px-4 py-3 outline-none focus:border-[#166719]"
-        />
+      <label>
+        <span className="sr-only">Service</span>
+        <select name="service" defaultValue="">
+          <option value="" disabled>
+            Service
+          </option>
+          {services.map((service) => (
+            <option key={service.slug} value={service.name}>
+              {service.name}
+            </option>
+          ))}
+        </select>
       </label>
-      <button type="submit" className="btn-primary w-fit">
-        Open an email to UNTH
-      </button>
-      {sent ? (
-        <p className="text-sm leading-6 text-[#4d6354]">
-          Your email app should open with the message. For an emergency, call {hospital.phoneDisplay}.
+      <label>
+        <span className="sr-only">Message</span>
+        <input required name="message" placeholder="Your message" />
+      </label>
+      <div className="contact-form-actions">
+        <button type="submit" className="cta-pill dark">
+          Open an email
+          <span aria-hidden>↗</span>
+        </button>
+        <p>
+          {sent
+            ? `Your email app should open. For an emergency, call ${hospital.phoneDisplay}.`
+            : `This opens your email to ${hospital.email}. It does not book a clinic slot.`}
         </p>
-      ) : (
-        <p className="text-sm leading-6 text-[#4d6354]">
-          This form opens your email to {hospital.email}. It does not book a clinic slot.
-        </p>
-      )}
+      </div>
     </form>
   );
 }

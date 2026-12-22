@@ -6,9 +6,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { hospital, nav } from "@/lib/content";
 
-export function SiteHeader() {
+export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const links = nav.filter((item) => item.href !== "/" && item.href !== "/contact");
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -19,7 +20,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="site-header">
+      <header className={`site-header ${embedded ? "is-embedded" : ""}`}>
         <div className="site-header-inner">
           <Link href="/" className="brand-lockup">
             <span className="brand-mark">
@@ -32,8 +33,8 @@ export function SiteHeader() {
           </Link>
 
           <nav className="desktop-nav" aria-label="Primary">
-            {nav.map((item) => {
-              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
+            {links.map((item) => {
+              const active = pathname.startsWith(item.href);
               return (
                 <Link key={item.href} href={item.href} className={active ? "is-active" : ""}>
                   {item.label}
@@ -43,12 +44,9 @@ export function SiteHeader() {
           </nav>
 
           <div className="header-actions">
-            <a href={hospital.phoneHref} className="header-call">
-              {hospital.phoneDisplay}
-            </a>
-            <a href={hospital.phoneHref} className="arrow-disc" aria-label={`Call emergency ${hospital.phoneDisplay}`}>
-              ↗
-            </a>
+            <Link href="/contact" className="header-contact">
+              Contact
+            </Link>
             <button
               type="button"
               className={`menu-toggle ${open ? "is-open" : ""}`}

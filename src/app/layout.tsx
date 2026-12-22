@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
-import { ParticleField } from "@/components/particle-field";
+import { SiteChrome } from "@/components/site-chrome";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import "./globals.css";
 
 const jakarta = Plus_Jakarta_Sans({
@@ -23,11 +22,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-scroll-behavior="smooth" className={`${jakarta.variable} h-full antialiased`}>
       <body className="min-h-full">
-        <ParticleField variant="ambient" className="ambient-particles" />
-        <div className="stage">
-          <SiteHeader />
-          {children}
-          <SiteFooter />
+        <div className="board-canvas">
+          <SiteChrome>
+            {children}
+            <SiteFooter />
+          </SiteChrome>
         </div>
       </body>
     </html>
