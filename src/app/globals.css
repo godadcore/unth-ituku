@@ -1076,19 +1076,20 @@ a { color: inherit; }
   text-align: left;
 }
 
-.contact-form label {
+.contact-form label,
+.contact-field {
   display: grid;
   gap: 4px;
 }
 
-.contact-form label span {
+.contact-form label span,
+.contact-field > span {
   font-size: 13px;
   font-weight: 650;
   color: var(--green-deep);
 }
 
-.contact-form input,
-.contact-form select {
+.contact-form input {
   width: 100%;
   border: 0;
   border-bottom: 1px solid #c9d8ca;
@@ -1098,11 +1099,122 @@ a { color: inherit; }
   color: var(--ink);
 }
 
-.contact-form input:focus-visible,
-.contact-form select:focus-visible {
+.contact-form input:focus-visible {
   outline: 2px solid var(--green);
   outline-offset: 2px;
   border-bottom-color: var(--green);
+}
+
+.service-select {
+  display: grid;
+  gap: 4px;
+}
+
+.service-select-label {
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--green-deep);
+}
+
+.service-select-button {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 4px 0 0;
+  border: 0;
+  border-bottom: 1px solid #c9d8ca;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.service-select-button .is-placeholder { color: #7a937c; }
+
+.service-select-button svg {
+  width: 18px;
+  height: 18px;
+  color: var(--green);
+  flex: none;
+  transition: transform 180ms ease;
+}
+
+.service-select-button[aria-expanded="true"] {
+  border-bottom-color: var(--green);
+}
+
+.service-select-button[aria-expanded="true"] svg { transform: rotate(180deg); }
+
+.service-select-button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.service-menu {
+  position: fixed;
+  z-index: 70;
+  max-height: min(320px, calc(100vh - 24px));
+  overflow: auto;
+  padding: 8px;
+  background: white;
+  border: 1px solid rgba(22, 103, 25, 0.16);
+  border-radius: 20px;
+  box-shadow: 0 18px 40px rgba(8, 36, 16, 0.18);
+  display: grid;
+  gap: 4px;
+}
+
+.service-menu button {
+  width: 100%;
+  min-height: 48px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: var(--green-deep);
+  font: inherit;
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.service-menu button span {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.service-menu button strong {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.service-menu button i,
+.service-menu button em {
+  font-style: normal;
+  font-size: 12px;
+  font-weight: 650;
+  color: var(--green);
+}
+
+.service-menu button.is-active,
+.service-menu button:hover,
+.service-menu button[aria-selected="true"] {
+  background: var(--mist);
+}
+
+.service-menu button:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: -2px;
 }
 
 .contact-form-actions {
@@ -1903,6 +2015,7 @@ a { color: inherit; }
   .intro-splash { display: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .hero-glass { animation: none; }
+  .service-select-button svg { transition: none; }
   .soft-card,
   .news-card,
   .index-card,

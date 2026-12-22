@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import { ServiceSelect } from "@/components/service-select";
 import { hospital, services } from "@/lib/content";
 
 export function ContactForm() {
@@ -29,19 +30,10 @@ export function ContactForm() {
         <span>Phone</span>
         <input required name="phone" type="tel" autoComplete="tel" placeholder="Enter your phone number" />
       </label>
-      <label>
-        <span>Service</span>
-        <select name="service" defaultValue="">
-          <option value="" disabled>
-            Choose a service
-          </option>
-          {services.map((service) => (
-            <option key={service.slug} value={service.name}>
-              {service.name}
-            </option>
-          ))}
-        </select>
-      </label>
+      <ServiceSelect
+        name="service"
+        options={services.map((service) => ({ value: service.name, label: service.name }))}
+      />
       <label>
         <span>Message</span>
         <input required name="message" placeholder="Your message" />
