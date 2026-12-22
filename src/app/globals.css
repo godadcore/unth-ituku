@@ -655,7 +655,7 @@ a { color: inherit; }
 
 .about-photo {
   min-height: 520px;
-  padding: 48px 40px 140px;
+  padding: 48px 40px 168px;
   color: white;
   background:
     linear-gradient(90deg, rgba(8, 40, 16, 0.82), rgba(16, 72, 28, 0.46)),
