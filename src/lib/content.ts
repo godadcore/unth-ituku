@@ -14,11 +14,57 @@ export const hospital = {
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
+  { href: "/administration", label: "Administration" },
   { href: "/services", label: "Services" },
-  { href: "/patients", label: "Patients" },
   { href: "/training", label: "Training" },
   { href: "/news", label: "News" },
+  { href: "/foundation", label: "Foundation" },
   { href: "/contact", label: "Contact" },
+];
+
+export const films = {
+  welcome: { id: "ziBZ1awUcZg", title: "CMD's Welcome address - UNTH" },
+  story: { id: "0rGH3NjcwjY", title: "Service to Humanity - The UNTH Story" },
+  foundation: {
+    src: "https://unth.edu.ng/wp-content/uploads/2026/03/PITCH-DECK-UNTH-FOUNDATION-MAIN-REC-1080-Canva.mp4",
+    title: "UNTH Foundation Impact",
+  },
+};
+
+export const gallery = [
+  { src: "/photos/gate.jpg", alt: "Entrance gates of UNTH Ituku-Ozalla", label: "Entrance" },
+  { src: "/photos/campus.jpg", alt: "Aerial view of the UNTH entrance", label: "Campus" },
+  { src: "/photos/wards.jpg", alt: "Aerial view of UNTH ward blocks", label: "Wards" },
+  { src: "/photos/clinicians.jpg", alt: "UNTH clinicians in a hospital corridor", label: "Clinic floor" },
+  { src: "/photos/staff.jpg", alt: "UNTH staff reviewing a patient folder", label: "Ward staff" },
+  { src: "/photos/theatre.jpg", alt: "Cardiothoracic procedure room at UNTH", label: "Procedure room" },
+  { src: "/photos/cardio-team.jpg", alt: "Staff of the UNTH cardiothoracic centre", label: "Heart centre" },
+  { src: "/photos/ambulance.jpg", alt: "UNTH staff standing with a hospital ambulance", label: "Emergency" },
+  { src: "/photos/training.jpg", alt: "A trainee during UNTH internship preparation", label: "Training" },
+];
+
+export const leaders = [
+  { role: "Chief Medical Director", name: "Prof. Obinna Onodugo" },
+  { role: "Acting Chairman, Medical Advisory Committee", name: "Dr. Charles Emeka Nonyelu" },
+  { role: "Director of Administration", name: "Mrs Uchenna Obi" },
+  { role: "Head, Accounts and Finance", name: "Mr. Emmanuel Ugochukwu Okoro" },
+  { role: "Deputy CMAC, Radiology and Laboratory", name: "Associate Prof. Ifeyinwa Nwafia Nkeiruka" },
+  { role: "DCMAC, Theatre and Inpatient Services", name: "Dr. Augustine Duke Onyeabochukwu" },
+  { role: "Deputy CMAC, Outpatients and Emergency", name: "Rtn Dr J.O.T. Onyia" },
+  { role: "DCMAC, Hospital Operations and Outpost", name: "Dr. Kingsley Ekwuazi" },
+  { role: "Director, Nursing Services Division", name: "" },
+  { role: "Head of Department, Works", name: "" },
+  { role: "Head, Legal Unit", name: "Barr Johnson Ozulu" },
+  { role: "Senior Special Adviser to the CMD, and Head, Project and Partnership Management Office", name: "Dr Obinna Remigius Okwesili" },
+  { role: "Head, Human Resources", name: "Mr. Justin Onyia" },
+  { role: "Head, Public Relations", name: "Mr. Boniface Uchelue" },
+];
+
+export const expandedManagement = [
+  { role: "Head, Audit Department", name: "Mrs Oraguzie Charity Oluchi" },
+  { role: "Head, Procurement Department", name: "Mr. Okonkwo C.C" },
+  { role: "Director, Security Services", name: "Mr. Barnabas Osuagwu" },
+  { role: "Head, Board Secretariat", name: "" },
 ];
 
 export const publishedFacts = [
@@ -148,8 +194,10 @@ export const services: Service[] = [
     kicker: "Medicines",
     summary: "Pharmaceutical services, prescription assessment, and counselling.",
     detail: [
-      "Pharmacy covers pharmaceutical services for patient care.",
-      "Published work includes assessment of prescriptions, costing, and counselling patients on medicine.",
+      "The pharmacy page says the Pharmacists Council of Nigeria rated the department among the best in the federation in June 2010.",
+      "Published work includes clinical assessment of a prescription, costing, dispensing, and counselling on medicine use.",
+      "The hospital lists thirteen pharmacy outlets near clinics and wards, and pharmacies at the outposts in Abagana, Obukpa, and Isuochi.",
+      "A drug information service is published for the institution and the general public.",
     ],
     image: "/photos/campus.jpg",
     imageAlt: "Aerial view of the UNTH entrance at Ituku-Ozalla",
@@ -160,9 +208,10 @@ export const services: Service[] = [
     kicker: "First clinic visit",
     summary: "Outpatient services for clients of the teaching hospital.",
     detail: [
-      "UNTH provides in-patient and out-patient services through its clinical staff.",
-      "The general outpatient department is one of the published hospital departments.",
-      "Patients are asked to be punctual for clinics at the agreed time.",
+      "The general outpatient page says the department gives primary medical care to outpatient adults from 18 years and above.",
+      "Clinics open Monday to Friday, from 8am to 3.30pm, except public holidays.",
+      "The page names three locations: Ituku-Ozalla, the Federal Secretariat complex in Enugu for UNTH NHIS enrollees, and the old-site sick bay for staff and students of the UNTH schools.",
+      "Patients without a referral who are not in an emergency start here, and the department then refers specialist care.",
     ],
     image: "/photos/clinicians.jpg",
     imageAlt: "UNTH clinical team in a bright hospital corridor",
@@ -183,8 +232,12 @@ export const schools = [
     copy: "Supports hospital departments on medical instrumentation, and trains biomedical equipment technicians.",
   },
   {
-    name: "Health Information Management",
-    copy: "Trains health records staff. The published programme leads to National Diploma and Higher National Diploma awards.",
+    name: "Medical Records",
+    copy: "The hospital history lists Medical Records among the nine training programmes. The published school page is Health Information Management, leading to National Diploma and Higher National Diploma awards.",
+  },
+  {
+    name: "Medical Laboratory Science",
+    copy: "The hospital history lists Medical Laboratory Science among the nine training schools and programmes.",
   },
   {
     name: "Cardiothoracic Nursing",
@@ -216,22 +269,70 @@ export const news = [
     href: "https://unth.edu.ng/the-national-postgraduate-medical-college-of-nigeria-npmcn-visits-unth-for-the-re-accreditation-of-the-department-of-community-medicine/",
   },
   {
-    date: "December 2026",
+    date: "14 December 2026",
     title: "Internship CBT invitation for shortlisted candidates",
     copy: "UNTH invited shortlisted candidates for the 2026 internship computer-based test, published for Monday, 14 December 2026.",
-    href: "https://unth.edu.ng/news-events/",
+    href: "https://unth.edu.ng/unth-ituku-ozalla-invites-shortlisted-candidates-for-2026-internship-cbt/",
   },
   {
     date: "24 November 2026",
     title: "Second town hall meeting of 2026",
     copy: "Management and staff met on staff welfare, service delivery, and institutional development.",
-    href: "https://unth.edu.ng/news-events/",
+    href: "https://unth.edu.ng/unth-holds-second-town-hall-meeting-of-2026-discusses-staff-welfare-and-institutional-development/",
   },
   {
     date: "2026",
     title: "Call for applications into vacant positions",
     copy: "The hospital invited applications for vacant clinical, allied health, technical, and administrative positions.",
-    href: "https://unth.edu.ng/news-events/",
+    href: "https://unth.edu.ng/call-for-applications-into-vacant-positions-at-unth-ituku-ozalla-enugu/",
+  },
+  {
+    date: "2026",
+    title: "CMD delivers the 256th UNN inaugural lecture",
+    copy: "The hospital published a note on the Chief Medical Director delivering the 256th inaugural lecture of the University of Nigeria.",
+    href: "https://unth.edu.ng/unth-celebrates-as-ozo-prof-obinna-onodugo-delivers-the-256th-unn-inaugural-lecture-a-triumph-of-academic-excellence-leadership-and-tradition/",
+  },
+  {
+    date: "28 October 2026",
+    title: "Applications for the one-year internship programme",
+    copy: "UNTH invited applications for one-year internship posts at Ituku-Ozalla.",
+    href: "https://unth.edu.ng/unth-enugu-invites-applications-for-one-year-internship-programme/",
+  },
+  {
+    date: "20 October 2026",
+    title: "Permanent cancer screening centre commissioned",
+    copy: "The Chief Medical Director commissioned a permanent cancer screening centre at the hospital.",
+    href: "https://unth.edu.ng/cmd-commissions-permanent-cancer-screening-centre-at-unth/",
+  },
+  {
+    date: "14 October 2026",
+    title: "Female oncology ward commissioned",
+    copy: "The upgraded and renovated female oncology ward was commissioned and handed over to hospital management.",
+    href: "https://unth.edu.ng/upgraded-and-renovated-female-oncology-ward-commissioned-and-handed-over-to-management/",
+  },
+  {
+    date: "2026",
+    title: "Emergency service and a new ambulance",
+    copy: "The hospital published the delivery of a donated ambulance for emergency response and referral.",
+    href: "https://unth.edu.ng/unth-steps-up-emergency-services-with-ultramodern-ambulance/",
+  },
+  {
+    date: "2026",
+    title: "Partnership with Police Medical Services",
+    copy: "UNTH and the Nigeria Police Force Medical Services published a partnership on healthcare delivery, specialist referral, and security in Enugu State.",
+    href: "https://unth.edu.ng/unth-and-police-medical-services-partner-to-advance-healthcare-delivery-and-security-in-enugu-state/",
+  },
+  {
+    date: "8 August 2024",
+    title: "College of Community Health marks 45 years",
+    copy: "The College of Community Health held its 45th anniversary and alumni homecoming at Imoke Hall, Old UNTH.",
+    href: "https://unth.edu.ng/college-of-community-health-unth-enugu-celebrates-her-45th-anniversary-alumni-home-coming/",
+  },
+  {
+    date: "10 March 2026",
+    title: "Inside the UNTH Foundation",
+    copy: "The hospital published a note on the foundation's work in patient support, sanitation, and an endowment fund.",
+    href: "https://unth.edu.ng/inside-unth-foundations-mission-to-improve-care-infrastructure-and-patient-support/",
   },
 ];
 

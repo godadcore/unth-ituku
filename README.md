@@ -2,18 +2,20 @@
 
 A multi-page website concept for the University of Nigeria Teaching Hospital, Ituku-Ozalla, Enugu.
 
-The layout follows a card-on-canvas board: each section sits in its own white card on a blue field. The navigation sits inside the opening card. The hospital crest, photographs published by UNTH, and facts from the hospital's own pages stay in place. The glass cross, heart, eye, and tooth are illustration assets made for this concept.
+The layout is a card-on-canvas board in the hospital green. The navigation sits inside the opening card. The hospital crest, photographs published by UNTH, and facts from the hospital pages stay in place. The glass cross, heart, eye, and tooth are illustration assets made for this concept and coloured to the crest.
 
 This is unofficial work. It is not the hospital's live website.
 
 ## Pages
 
-- Home
-- About
+- Home, with the welcome address and the hospital story videos
+- About, following the hospital listing: history, milestones, gallery, and contact
+- Administration
 - Services, with a page for each featured service
 - Patients
-- Training
-- News
+- Education and training
+- News and events
+- UNTH Foundation
 - Contact
 - A not-found page
 

@@ -15,9 +15,9 @@ export default function ServicesPage() {
       <section className="page-hero">
         <div>
           <p className="kicker">Centres and services</p>
-          <h1>Specialist care, department by department.</h1>
+          <h1>Centres and services, department by department.</h1>
           <p className="lead">
-            These pages follow services the hospital already publishes. The wider hospital lists 41 main departments.
+            These pages follow services the hospital already publishes, including emergency, the cardiothoracic centre, outpatient care, and pharmacy. The wider hospital lists 41 main departments.
           </p>
         </div>
         <div className="page-hero-photo">

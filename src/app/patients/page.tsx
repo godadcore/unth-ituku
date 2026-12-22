@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { hospital, patientRights } from "@/lib/content";
 
@@ -40,13 +41,16 @@ export default function PatientsPage() {
       <section className="section" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
         {[
           ["Emergency", "Open 24 hours, Monday to Sunday. Use the published hospital line."],
-          ["Outpatient", "General outpatient and specialist clinics. Be punctual at the agreed time."],
+          ["Outpatient", "Adult outpatient clinics run Monday to Friday, 8am to 3.30pm. Be punctual at the agreed time."],
           ["Payment", "Pay for treatment promptly, or discuss difficulty with Medical Social Service or the UNTH Foundation."],
         ].map(([title, copy]) => (
           <Reveal key={title}>
             <article className="soft-card">
               <h2 style={{ margin: 0, fontSize: 30 }}>{title}</h2>
               <p className="muted" style={{ margin: "12px 0 0" }}>{copy}</p>
+              {title === "Payment" ? (
+                <Link href="/foundation" className="text-link">Read the foundation note</Link>
+              ) : null}
             </article>
           </Reveal>
         ))}

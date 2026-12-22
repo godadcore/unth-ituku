@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { RailArrow } from "@/components/rail-arrow";
 import { news } from "@/lib/content";
 
 const stories = [
@@ -55,14 +56,27 @@ const stories = [
 export function StoryBoard() {
   const [index, setIndex] = useState(0);
   const [split, setSplit] = useState(52);
+  const [canDrag, setCanDrag] = useState(false);
   const frame = useRef<HTMLDivElement>(null);
   const story = stories[index];
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 1120px)");
+    const sync = () => setCanDrag(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   function move(clientX: number) {
     const box = frame.current?.getBoundingClientRect();
     if (!box) return;
     const next = ((clientX - box.left) / box.width) * 100;
     setSplit(Math.min(88, Math.max(12, next)));
+  }
+
+  function shift(direction: -1 | 1) {
+    setSplit((value) => Math.min(88, Math.max(12, value + direction * 12)));
   }
 
   return (
@@ -104,13 +118,15 @@ export function StoryBoard() {
         </div>
         <div
           ref={frame}
-          className="story-compare"
+          className={`story-compare ${canDrag ? "" : "is-static"}`}
           style={{ ["--split" as string]: `${split}` }}
           onPointerDown={(event) => {
+            if (!canDrag) return;
             event.currentTarget.setPointerCapture(event.pointerId);
             move(event.clientX);
           }}
           onPointerMove={(event) => {
+            if (!canDrag) return;
             if (event.currentTarget.hasPointerCapture(event.pointerId)) move(event.clientX);
           }}
         >
@@ -120,27 +136,35 @@ export function StoryBoard() {
               <Image src={story.left} alt={story.leftAlt} fill sizes="40vw" />
             </div>
           </div>
-          <span className="story-handle" style={{ left: `${split}%` }}>
-            Drag
-          </span>
+          {canDrag ? (
+            <span className="story-handle" style={{ left: `${split}%` }} aria-hidden />
+          ) : null}
         </div>
         <div className="story-side">
           <div className="story-side-photo">
             <Image src={story.right} alt={story.rightAlt} fill sizes="280px" />
           </div>
           <p>{story.caption}</p>
+          <div className="story-shift">
+            <RailArrow direction="left" label="Show more of the first photograph" onClick={() => shift(1)} />
+            <RailArrow direction="right" label="Show more of the second photograph" onClick={() => shift(-1)} />
+          </div>
         </div>
       </div>
       <div className="rail-controls story-controls">
-        <button type="button" onClick={() => setIndex((value) => (value + stories.length - 1) % stories.length)} aria-label="Previous note">
-          ←
-        </button>
+        <RailArrow
+          direction="left"
+          label="Previous note"
+          onClick={() => setIndex((value) => (value + stories.length - 1) % stories.length)}
+        />
         <span>
           {String(index + 1).padStart(2, "0")} / {String(stories.length).padStart(2, "0")}
         </span>
-        <button type="button" onClick={() => setIndex((value) => (value + 1) % stories.length)} aria-label="Next note">
-          →
-        </button>
+        <RailArrow
+          direction="right"
+          label="Next note"
+          onClick={() => setIndex((value) => (value + 1) % stories.length)}
+        />
       </div>
     </section>
   );

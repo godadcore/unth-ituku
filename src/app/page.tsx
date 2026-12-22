@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
+import { FilmFrame } from "@/components/film-frame";
 import { PeopleRail } from "@/components/people-rail";
 import { ServiceRail } from "@/components/service-rail";
 import { SiteHeader } from "@/components/site-header";
 import { StoryBoard } from "@/components/story-board";
 import { VisitPlanner } from "@/components/visit-planner";
-import { hospital, publishedFacts } from "@/lib/content";
+import { films, hospital, publishedFacts } from "@/lib/content";
 
 export default function HomePage() {
   return (
@@ -54,6 +55,24 @@ export default function HomePage() {
               <span>{fact.label}</span>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="board-card section-card">
+        <div className="section-head">
+          <p className="kicker">From the hospital</p>
+          <h2>Watch the hospital speak for itself.</h2>
+          <p>These are the two videos published on the UNTH home page and the history page.</p>
+        </div>
+        <div className="film-grid">
+          <div>
+            <FilmFrame title={films.welcome.title} youtubeId={films.welcome.id} />
+            <p className="muted" style={{ margin: "10px 4px 0" }}>{films.welcome.title}</p>
+          </div>
+          <div>
+            <FilmFrame title={films.story.title} youtubeId={films.story.id} />
+            <p className="muted" style={{ margin: "10px 4px 0" }}>{films.story.title}</p>
+          </div>
         </div>
       </section>
 

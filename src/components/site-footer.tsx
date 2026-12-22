@@ -14,25 +14,25 @@ export function SiteFooter() {
             Service to humanity.
           </p>
           <p style={{ margin: 0, color: "rgba(255,255,255,0.78)", lineHeight: 1.6 }}>
-            {hospital.name}, {hospital.place}.
+            {hospital.shortName}, {hospital.place}.
           </p>
         </div>
         <div className="footer-links">
-          {nav.map((item) => (
+          {nav.filter((item) => item.href !== "/").map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
+          <Link href="/patients">Patients</Link>
         </div>
         <div className="footer-meta">
           <p className="footer-label">Contact</p>
           <p>{hospital.phoneDisplay}</p>
           <p>{hospital.email}</p>
-          <p>Ituku-Ozalla, Enugu</p>
+          <p>Emergency, 24 hours</p>
         </div>
-        <div className="footer-meta">
-          <p className="footer-label">Emergency</p>
-          <p>Open 24 hours, Monday to Sunday.</p>
+        <div className="footer-meta footer-note">
+          <p className="footer-label">Visit</p>
           <p>Clinic times are confirmed by the hospital.</p>
           <p className="footer-credit">Website concept. Designed and built by Bodunde Emmanuel.</p>
         </div>

@@ -3,8 +3,8 @@ import Image from "next/image";
 import { news } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "News",
-  description: "Recent news published by the University of Nigeria Teaching Hospital.",
+  title: "News and events",
+  description: "News and events published by the University of Nigeria Teaching Hospital.",
 };
 
 export default function NewsPage() {
@@ -14,7 +14,7 @@ export default function NewsPage() {
         <div>
           <p className="kicker">News and events</p>
           <h1>What the hospital has published.</h1>
-          <p className="lead">These notes follow the hospital news page. Each item opens the original notice.</p>
+          <p className="lead">These notes follow the hospital news and events page. Each item opens the original notice.</p>
         </div>
         <div className="page-hero-photo">
           <Image src="/photos/gate.jpg" alt="Entrance gates of UNTH Ituku-Ozalla" fill sizes="42vw" priority />

@@ -2,37 +2,38 @@
 
 import Image from "next/image";
 import { useState } from "react";
+import { RailArrow } from "@/components/rail-arrow";
 
 const people = [
   {
+    label: "Gate",
+    image: "/photos/gate.jpg",
+    alt: "Entrance gates of UNTH Ituku-Ozalla",
+    copy: "The permanent site entrance at Ituku-Ozalla.",
+  },
+  {
+    label: "Campus",
+    image: "/photos/campus.jpg",
+    alt: "Aerial view of the UNTH entrance at Ituku-Ozalla",
+    copy: "The hospital campus, 21 kilometres from Enugu.",
+  },
+  {
+    label: "Wards",
+    image: "/photos/wards.jpg",
+    alt: "Aerial view of UNTH ward blocks",
+    copy: "Ward blocks on the Ituku-Ozalla site.",
+  },
+  {
+    label: "Clinic floor",
     image: "/photos/clinicians.jpg",
     alt: "UNTH clinicians in a hospital corridor",
-    label: "Clinical team",
-    copy: "Doctors and nurses photographed together at Ituku-Ozalla.",
+    copy: "Clinicians on a corridor of the teaching hospital.",
   },
   {
+    label: "Heart centre",
     image: "/photos/cardio-team.jpg",
     alt: "Staff of the UNTH cardiothoracic centre",
-    label: "Cardiothoracic centre",
-    copy: "Staff photographed in the cardiothoracic centre.",
-  },
-  {
-    image: "/photos/staff.jpg",
-    alt: "UNTH nurses reviewing a patient folder",
-    label: "Nursing",
-    copy: "Nurses reviewing a folder on the hospital site.",
-  },
-  {
-    image: "/photos/training.jpg",
-    alt: "A trainee during UNTH internship preparation",
-    label: "Internship preparation",
-    copy: "A candidate working during the published internship test.",
-  },
-  {
-    image: "/photos/ambulance.jpg",
-    alt: "UNTH staff standing with a hospital ambulance",
-    label: "Emergency staff",
-    copy: "Hospital staff with the published ambulance service.",
+    copy: "Staff photographed with the cardiothoracic centre.",
   },
 ];
 
@@ -55,15 +56,19 @@ export function PeopleRail() {
         ))}
       </div>
       <div className="rail-controls">
-        <button type="button" onClick={() => setIndex((value) => (value + people.length - 1) % people.length)} aria-label="Previous photographs">
-          ←
-        </button>
+        <RailArrow
+          direction="left"
+          label="Previous photographs"
+          onClick={() => setIndex((value) => (value + people.length - 1) % people.length)}
+        />
         <span>
           {String(index + 1).padStart(2, "0")} / {String(people.length).padStart(2, "0")}
         </span>
-        <button type="button" onClick={() => setIndex((value) => (value + 1) % people.length)} aria-label="Next photographs">
-          →
-        </button>
+        <RailArrow
+          direction="right"
+          label="Next photographs"
+          onClick={() => setIndex((value) => (value + 1) % people.length)}
+        />
       </div>
     </div>
   );

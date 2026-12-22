@@ -34,7 +34,7 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
 
           <nav className="desktop-nav" aria-label="Primary">
             {links.map((item) => {
-              const active = pathname.startsWith(item.href);
+              const active = item.href === "/" ? pathname === "/" : pathname.startsWith(item.href);
               return (
                 <Link key={item.href} href={item.href} className={active ? "is-active" : ""}>
                   {item.label}
@@ -55,44 +55,52 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
               onClick={() => setOpen((value) => !value)}
             >
               <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
-              <span aria-hidden />
+              <i aria-hidden />
+              <i aria-hidden />
             </button>
           </div>
         </div>
       </header>
 
       {open ? (
-        <div className="mobile-sheet" id="mobile-nav">
-          <div className="mobile-sheet-top">
-            <Link href="/" className="brand-lockup" onClick={() => setOpen(false)}>
-              <span className="brand-mark">
-                <Image src="/brand/unth-logo.png" alt="" width={40} height={37} />
-              </span>
-              <span>
-                <strong>UNTH</strong>
-                <em>Service to Humanity</em>
-              </span>
-            </Link>
-            <button type="button" className="menu-toggle is-open" onClick={() => setOpen(false)} style={{ color: "white" }}>
-              <span className="sr-only">Close menu</span>
-              <span aria-hidden />
-            </button>
-          </div>
-          <nav aria-label="Mobile">
-            {nav.map((item) => (
-              <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
-                {item.label}
+        <>
+          <button type="button" className="menu-backdrop" aria-label="Close menu" onClick={() => setOpen(false)} />
+          <div className="mobile-sheet" id="mobile-nav">
+            <div className="mobile-sheet-top">
+              <Link href="/" className="brand-lockup" onClick={() => setOpen(false)}>
+                <span className="brand-mark">
+                  <Image src="/brand/unth-logo.png" alt="" width={40} height={37} />
+                </span>
+                <span>
+                  <strong>UNTH</strong>
+                  <em>Ituku-Ozalla</em>
+                </span>
               </Link>
-            ))}
-          </nav>
-          <div className="mobile-sheet-foot">
-            <p style={{ margin: 0 }}>Emergency, 24 hours</p>
-            <a href={hospital.phoneHref} className="cta-pill" style={{ width: "fit-content" }}>
-              {hospital.phoneDisplay}
-              <span aria-hidden>↗</span>
-            </a>
+              <button type="button" className="menu-toggle is-open" onClick={() => setOpen(false)} style={{ color: "white", display: "grid" }}>
+                <span className="sr-only">Close menu</span>
+                <i aria-hidden />
+                <i aria-hidden />
+              </button>
+            </div>
+            <nav aria-label="Mobile">
+              {nav.map((item) => (
+                <Link key={item.href} href={item.href} onClick={() => setOpen(false)}>
+                  {item.label}
+                </Link>
+              ))}
+              <Link href="/patients" onClick={() => setOpen(false)}>
+                Patients
+              </Link>
+            </nav>
+            <div className="mobile-sheet-foot">
+              <p style={{ margin: 0 }}>Emergency, 24 hours</p>
+              <a href={hospital.phoneHref} className="cta-pill" style={{ width: "fit-content" }}>
+                {hospital.phoneDisplay}
+                <span aria-hidden>↗</span>
+              </a>
+            </div>
           </div>
-        </div>
+        </>
       ) : null}
     </>
   );
