@@ -486,12 +486,135 @@ a { color: inherit; }
   min-height: 460px;
   display: grid;
   place-items: center;
+  overflow: visible;
 }
 
 .hero-glass {
   width: min(390px, 92%);
   height: auto;
   animation: floaty 7s ease-in-out infinite;
+}
+
+.cross-field {
+  position: relative;
+  width: min(420px, 100%);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+
+.cross-ripples {
+  position: absolute;
+  inset: -4%;
+  pointer-events: none;
+}
+
+.cross-ripples span:not(.cross-micro) {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(22, 103, 25, 0.46);
+  box-shadow: 0 0 18px rgba(47, 138, 56, 0.16), inset 0 0 22px rgba(125, 196, 112, 0.12);
+  background: radial-gradient(circle, rgba(125, 196, 112, 0.08) 0%, rgba(22, 103, 25, 0.04) 52%, transparent 72%);
+  opacity: 0;
+  animation: ripple 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.cross-ripples span:nth-child(1) { animation-delay: 2s; }
+.cross-ripples span:nth-child(2) { animation-delay: 2.28s; }
+.cross-ripples span:nth-child(3) { animation-delay: 2.56s; }
+
+.cross-micro {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(47, 138, 56, 0.4);
+  opacity: 0;
+  animation: none;
+}
+
+.cross-field:hover .cross-ripples span:nth-child(1),
+.cross-field:hover .cross-ripples span:nth-child(2),
+.cross-field:hover .cross-ripples span:nth-child(3) {
+  animation-duration: 2.5s;
+}
+
+.cross-field:hover .cross-ripples span:nth-child(1) { animation-delay: 0s; }
+.cross-field:hover .cross-ripples span:nth-child(2) { animation-delay: 0.18s; }
+.cross-field:hover .cross-ripples span:nth-child(3) { animation-delay: 0.36s; }
+
+.cross-field:hover .cross-micro {
+  animation: micro-ripple 1.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.cross-field img {
+  position: relative;
+  z-index: 1;
+  width: 88%;
+  height: auto;
+  animation: breathe 4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 18px rgba(125, 196, 112, 0.38));
+  }
+  50% {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 34px rgba(22, 103, 25, 0.42));
+  }
+}
+
+@keyframes ripple {
+  0% {
+    transform: scale(0.74);
+    opacity: 0.46;
+    filter: blur(0);
+  }
+  42% {
+    opacity: 0.22;
+    filter: blur(3px);
+  }
+  58%,
+  100% {
+    transform: scale(1.62);
+    opacity: 0;
+    filter: blur(8px);
+  }
+}
+
+@keyframes micro-ripple {
+  0% {
+    transform: scale(0.72);
+    opacity: 0.28;
+    filter: blur(0);
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+    filter: blur(6px);
+  }
+}
+
+@keyframes ripple-tight {
+  0% {
+    transform: scale(0.76);
+    opacity: 0.46;
+    filter: blur(0);
+  }
+  42% {
+    opacity: 0.18;
+    filter: blur(3px);
+  }
+  58%,
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+    filter: blur(7px);
+  }
 }
 
 .service-glass {
@@ -1967,7 +2090,12 @@ a { color: inherit; }
   .hero-card h1,
   .hero-side h2,
   .people-layout h2 { max-width: none; }
-  .hero-art { min-height: 320px; }
+  .hero-art { min-height: 340px; overflow: visible; }
+  .cross-field { width: min(320px, 86%); }
+  .cross-ripples span:not(.cross-micro) { animation-name: ripple-tight; }
+  .cross-field:hover .cross-ripples span:nth-child(1),
+  .cross-field:hover .cross-ripples span:nth-child(2),
+  .cross-field:hover .cross-ripples span:nth-child(3) { animation-name: ripple-tight; }
   .about-photo { padding: 36px 22px 24px; }
   .stat-band {
     position: static;
@@ -2048,7 +2176,12 @@ a { color: inherit; }
   html { scroll-behavior: auto; }
   .intro-splash { display: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .hero-glass { animation: none; }
+  .hero-glass,
+  .cross-field img,
+  .cross-ripples span:not(.cross-micro),
+  .cross-micro { animation: none; }
+  .cross-ripples { display: none; }
+  .cross-field img { filter: drop-shadow(0 0 18px rgba(125, 196, 112, 0.28)); }
   .service-select-button svg { transition: none; }
   .service-menu,
   .service-menu.is-up,

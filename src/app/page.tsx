@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ContactForm } from "@/components/contact-form";
+import { CrossField } from "@/components/cross-field";
 import { FilmFrame } from "@/components/film-frame";
 import { PeopleRail } from "@/components/people-rail";
 import { ServiceRail } from "@/components/service-rail";
@@ -22,7 +23,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="hero-art">
-            <Image src="/art/hero-cross.png" alt="" width={764} height={745} priority unoptimized className="hero-glass" />
+            <CrossField />
           </div>
           <div className="hero-side">
             <h2>Specialist care, taught here.</h2>
