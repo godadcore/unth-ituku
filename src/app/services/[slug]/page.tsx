@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { hospital, services } from "@/lib/content";
 
 export function generateStaticParams() {
@@ -18,7 +19,7 @@ export async function generateMetadata({
   return { title: service?.name ?? "Service" };
 }
 
-export default async function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+async function ServiceDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
@@ -52,5 +53,21 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
         ))}
       </section>
     </main>
+  );
+}
+
+export default function ServicePage({ params }: { params: Promise<{ slug: string }> }) {
+  return (
+    <Suspense
+      fallback={
+        <main className="site-shell" style={{ paddingTop: 18 }}>
+          <section className="page-hero">
+            <p className="lead">Opening this service.</p>
+          </section>
+        </main>
+      }
+    >
+      <ServiceDetail params={params} />
+    </Suspense>
   );
 }

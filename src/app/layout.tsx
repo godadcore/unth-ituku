@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${manrope.variable} h-full antialiased`}>
+    <html lang="en" data-scroll-behavior="smooth" className={`${manrope.variable} h-full antialiased`}>
       <body className="min-h-full">
         <ParticleField variant="ambient" className="ambient-particles" />
         <SiteHeader />
