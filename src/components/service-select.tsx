@@ -18,10 +18,13 @@ export function ServiceSelect({
   const buttonRef = useRef<HTMLButtonElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const placeRef = useRef<() => void>(() => {});
+  const closeRef = useRef<(restoreFocus?: boolean) => void>(() => {});
+  const closeTimer = useRef<number | null>(null);
   const [open, setOpen] = useState(false);
   const [value, setValue] = useState("");
   const [active, setActive] = useState(0);
-  const [box, setBox] = useState<{ top?: number; bottom?: number; left: number; width: number; maxHeight: number } | null>(null);
+  const [box, setBox] = useState<{ top?: number; bottom?: number; left: number; width: number; maxHeight: number; openUp: boolean } | null>(null);
+  const [leaving, setLeaving] = useState(false);
 
   const selected = options.find((option) => option.value === value);
 
@@ -40,10 +43,26 @@ export function ServiceSelect({
       top: openUp ? undefined : rect.bottom + gap,
       bottom: openUp ? window.innerHeight - rect.top + gap : undefined,
       maxHeight,
+      openUp,
     });
   }
-  function close(restoreFocus = false) {
+
+  function finishClose(restoreFocus = false) {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+    closeTimer.current = null;
     setOpen(false);
+    setLeaving(false);
+    if (restoreFocus) buttonRef.current?.focus();
+  }
+
+  function close(restoreFocus = false) {
+    if (!open || leaving) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      finishClose(restoreFocus);
+      return;
+    }
+    setLeaving(true);
+    closeTimer.current = window.setTimeout(() => finishClose(restoreFocus), 220);
     if (restoreFocus) buttonRef.current?.focus();
   }
 
@@ -54,6 +73,7 @@ export function ServiceSelect({
 
   useLayoutEffect(() => {
     placeRef.current = place;
+    closeRef.current = close;
   });
 
   useLayoutEffect(() => {
@@ -66,13 +86,12 @@ export function ServiceSelect({
     const onPointer = (event: PointerEvent) => {
       const target = event.target as Node;
       if (buttonRef.current?.contains(target) || listRef.current?.contains(target)) return;
-      setOpen(false);
+      closeRef.current();
     };
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         event.preventDefault();
-        setOpen(false);
-        buttonRef.current?.focus();
+        closeRef.current(true);
       }
     };
     window.addEventListener("pointerdown", onPointer);
@@ -102,16 +121,20 @@ export function ServiceSelect({
         type="button"
         className="service-select-button"
         aria-haspopup="listbox"
-        aria-expanded={open}
+        aria-expanded={open && !leaving}
         aria-controls={listId}
         aria-labelledby={`${listId}-label`}
         onClick={() => {
           setActive(Math.max(0, options.findIndex((option) => option.value === value)));
-          if (!open) {
-            buttonRef.current?.scrollIntoView({ block: "center", behavior: "auto" });
-            requestAnimationFrame(() => placeRef.current());
+          if (open && !leaving) {
+            close();
+            return;
           }
-          setOpen((current) => !current);
+          if (closeTimer.current) window.clearTimeout(closeTimer.current);
+          closeTimer.current = null;
+          setLeaving(false);
+          place();
+          setOpen(true);
         }}
         onKeyDown={(event) => {
           if (event.key === "ArrowDown" || event.key === "ArrowUp") {
@@ -132,10 +155,14 @@ export function ServiceSelect({
             <div
               ref={listRef}
               id={listId}
-              className="service-menu"
+              className={`service-menu${box.openUp ? " is-up" : ""}${leaving ? " is-leaving" : ""}`}
               role="listbox"
               aria-label="Service"
               style={{ top: box.top, bottom: box.bottom, left: box.left, width: box.width, maxHeight: box.maxHeight }}
+              onAnimationEnd={(event) => {
+                if (event.target !== event.currentTarget || !leaving) return;
+                finishClose();
+              }}
             >
               {options.map((option, index) => {
                 const isSelected = option.value === value;
@@ -166,7 +193,7 @@ export function ServiceSelect({
                         event.preventDefault();
                         choose(option.value);
                       } else if (event.key === "Tab") {
-                        close();
+                        finishClose();
                       }
                     }}
                   >
