@@ -43,7 +43,7 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
           </Link>
 
           <nav className="desktop-nav" aria-label="Primary">
-            {links.map((item, index) => {
+            {links.map((item) => {
               const linksForItem = navMenus[item.href];
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               if (!linksForItem) {
@@ -61,17 +61,17 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
               return (
                 <div
                   key={item.href}
-                  className={`nav-item ${index > 2 ? "is-end" : ""}`}
+                  className="nav-item"
                   onMouseEnter={() => setMenu(item.href)}
                 >
-                  <button
-                    type="button"
+                  <Link
+                    href={item.href}
                     className={`nav-trigger ${active || menu === item.href ? "is-active" : ""}`}
                     aria-expanded={menu === item.href}
-                    onClick={() => setMenu(item.href)}
+                    onClick={() => setMenu(null)}
                   >
                     {item.label}
-                  </button>
+                  </Link>
                   {menu === item.href ? (
                     <div className="nav-drop">
                       {linksForItem.map((link) => (
@@ -140,13 +140,19 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
                 const expanded = mobileGroup === item.href;
                 return (
                   <div key={item.href} className="mobile-group">
-                    <button
-                      type="button"
-                      aria-expanded={expanded}
-                      onClick={() => setMobileGroup((current) => (current === item.href ? null : item.href))}
-                    >
-                      {item.label}
-                    </button>
+                    <div className="mobile-group-row">
+                      <Link href={item.href} onClick={closeMobile}>
+                        {item.label}
+                      </Link>
+                      <button
+                        type="button"
+                        aria-expanded={expanded}
+                        aria-label={`${expanded ? "Hide" : "Show"} ${item.label} pages`}
+                        onClick={() => setMobileGroup((current) => (current === item.href ? null : item.href))}
+                      >
+                        {expanded ? "Hide" : "Pages"}
+                      </button>
+                    </div>
                     {expanded ? (
                       <div className="mobile-submenu">
                         {linksForItem.map((link) => (

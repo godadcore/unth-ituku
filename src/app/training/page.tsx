@@ -58,7 +58,9 @@ export default function TrainingPage() {
         </ol>
       </section>
 
-      <section className="section" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+      <section className="section">
+        <h2 style={{ fontSize: "clamp(32px, 4vw, 44px)", color: "white", margin: "0 0 16px" }}>Schools and programmes</h2>
+        <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
         {schools.map((school) => (
           <Reveal key={school.name}>
             <article className="soft-card" id={schoolIds[school.name]}>
@@ -67,6 +69,7 @@ export default function TrainingPage() {
             </article>
           </Reveal>
         ))}
+        </div>
       </section>
 
       <section className="soft-card" style={{ margin: "4px 0 8px" }}>

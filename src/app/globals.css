@@ -177,7 +177,7 @@ a { color: inherit; }
   top: calc(100% + 6px);
   left: 0;
   z-index: 30;
-  width: 220px;
+  width: 240px;
   padding: 8px;
   background: white;
   border: 1px solid var(--line);
@@ -257,6 +257,24 @@ a { color: inherit; }
   width: 18px;
   height: 18px;
   display: block;
+}
+
+.mobile-group-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.mobile-group-row button {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: transparent;
+  color: white;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
 }
 
 .mobile-group > button {

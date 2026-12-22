@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { adminUnits, departmentHeads, expandedManagement, leaders } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -35,6 +36,21 @@ export default function AdministrationPage() {
         <div className="page-hero-photo">
           <Image src="/photos/staff.jpg" alt="UNTH staff reviewing notes" fill sizes="42vw" priority />
         </div>
+      </section>
+
+      <section className="about-index">
+        {[
+          ["#cmd", "Chief Medical Director", "The published profile of Prof. Obinna Onodugo."],
+          ["#leadership", "Leadership team", "The offices named on the hospital leadership page."],
+          ["#management", "Management team", "The expanded management list published by the hospital."],
+          ["#heads", "Heads of department", "Names from the hospital heads of department page."],
+          ["#units", "Hospital units", "Tenders, works, health visiting, projects, and legal."],
+        ].map(([href, title, copy]) => (
+          <Link key={href} href={href} className="soft-card">
+            <h2 style={{ margin: 0, fontSize: 26 }}>{title}</h2>
+            <p className="muted" style={{ margin: "10px 0 0" }}>{copy}</p>
+          </Link>
+        ))}
       </section>
 
       <section className="soft-card" id="cmd">

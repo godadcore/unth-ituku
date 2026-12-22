@@ -13,9 +13,9 @@ export const metadata: Metadata = {
 const aboutLinks = [
   { href: "#history", title: "UNTH History", copy: "From a colonial healthcare centre to the permanent site at Ituku-Ozalla." },
   { href: "#milestones", title: "Milestones", copy: "Published firsts, commissions, and the move in 2007." },
-  { href: "/administration", title: "Our Leadership", copy: "The management team named on the hospital leadership pages." },
-  { href: "#gallery", title: "Photo Gallery", copy: "Photographs published from the hospital site." },
-  { href: "/news", title: "News and Events", copy: "Notices the hospital has published." },
+  { href: "#mission", title: "Mission and values", copy: "The mission, the 2027 vision, and the core values." },
+  { href: "#leadership", title: "Leadership", copy: "The Chief Medical Director, with the full team on the administration page." },
+  { href: "#gallery", title: "Photo gallery", copy: "Photographs published from the hospital site." },
   { href: "/contact", title: "Contact UNTH", copy: "Available 24 hours, Monday to Sunday." },
 ];
 
@@ -138,6 +138,18 @@ export default function AboutPage() {
             </ul>
           </div>
         </Reveal>
+      </section>
+
+      <section className="soft-card" id="leadership">
+        <p className="kicker">Leadership</p>
+        <h2 style={{ margin: "10px 0 0", fontSize: "clamp(30px, 4vw, 42px)" }}>Prof. Obinna Onodugo is the Chief Medical Director.</h2>
+        <p className="muted">
+          The hospital leadership pages name the management team, the heads of department, and the administration units. Those names sit on the administration page.
+        </p>
+        <Link href="/administration" className="cta-pill dark" style={{ marginTop: 8 }}>
+          Open administration
+          <span aria-hidden>↗</span>
+        </Link>
       </section>
 
       <section className="section" id="gallery">

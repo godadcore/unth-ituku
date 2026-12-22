@@ -23,34 +23,16 @@ export const nav = [
 ];
 
 export const navMenus: Record<string, { href: string; label: string }[]> = {
-  "/about": [
-    { href: "/about", label: "About UNTH" },
-    { href: "/about#history", label: "History" },
-    { href: "/about#milestones", label: "Milestones" },
-    { href: "/about#mission", label: "Mission and values" },
-    { href: "/administration", label: "Leadership" },
-    { href: "/about#gallery", label: "Photo gallery" },
-  ],
-  "/administration": [
-    { href: "/administration", label: "Administration" },
-    { href: "/administration#leadership", label: "Leadership team" },
-    { href: "/administration#heads", label: "Heads of department" },
-    { href: "/administration#units", label: "Hospital units" },
-  ],
   "/services": [
-    { href: "/services", label: "All services" },
-    { href: "/services/emergency", label: "Emergency" },
+    { href: "/services/emergency", label: "Emergency medicine" },
     { href: "/services/cardiothoracic", label: "Cardiothoracic centre" },
     { href: "/services/ophthalmology", label: "Ophthalmology" },
     { href: "/services/paediatrics", label: "Paediatrics" },
+    { href: "/services/dentistry", label: "Restorative dentistry" },
+    { href: "/services/physiotherapy", label: "Physiotherapy" },
+    { href: "/services/pharmacy", label: "Pharmacy" },
+    { href: "/services/outpatient", label: "General outpatient" },
     { href: "/patients", label: "Patients" },
-  ],
-  "/training": [
-    { href: "/training", label: "All programmes" },
-    { href: "/training#nursing", label: "School of Nursing" },
-    { href: "/training#midwifery", label: "Midwifery" },
-    { href: "/training#cardiothoracic", label: "Cardiothoracic Nursing" },
-    { href: "/training#community", label: "Community Health" },
   ],
 };
 
