@@ -22,15 +22,13 @@ export default function NewsPage() {
       </section>
       <section className="news-list" style={{ marginTop: 14 }}>
         {news.map((item, index) => (
-          <article key={item.title} className="news-card" style={{ gridTemplateColumns: "72px 1fr" }}>
+          <article key={item.title} className="news-card">
             <strong>{String(index + 1).padStart(2, "0")}</strong>
             <div>
               <p className="kicker">{item.date}</p>
-              <h2 style={{ margin: "8px 0", fontSize: 32 }}>{item.title}</h2>
-              <p className="muted" style={{ margin: 0, maxWidth: "70ch" }}>{item.copy}</p>
-              <a href={item.href} style={{ display: "inline-flex", marginTop: 12, color: "var(--green)", fontWeight: 650, textDecoration: "none" }}>
-                Read on the hospital site
-              </a>
+              <h2>{item.title}</h2>
+              <p className="muted">{item.copy}</p>
+              <a href={item.href}>Read on the hospital site</a>
             </div>
           </article>
         ))}

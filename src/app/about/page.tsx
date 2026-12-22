@@ -61,9 +61,9 @@ export default function AboutPage() {
 
       <section className="about-index">
         {aboutLinks.map((item) => (
-          <Link key={item.title} href={item.href} className="soft-card">
-            <h2 style={{ margin: 0, fontSize: 26 }}>{item.title}</h2>
-            <p className="muted" style={{ margin: "10px 0 0" }}>{item.copy}</p>
+          <Link key={item.title} href={item.href} className="soft-card index-card">
+            <h2>{item.title}</h2>
+            <p className="muted">{item.copy}</p>
           </Link>
         ))}
       </section>
@@ -93,23 +93,23 @@ export default function AboutPage() {
 
       <section className="section" id="milestones">
         <h2 style={{ fontSize: "clamp(34px, 4vw, 48px)", color: "white", margin: 0 }}>Milestones in our development</h2>
-        <div className="stack" style={{ marginTop: 16 }}>
+        <div className="milestone-grid">
           {milestones.map(([year, copy]) => (
             <Reveal key={year}>
-              <article className="soft-card" style={{ display: "grid", gap: 8, gridTemplateColumns: "minmax(120px, 180px) 1fr" }}>
-                <p className="display" style={{ margin: 0, color: "var(--green)", fontSize: 22 }}>{year}</p>
-                <p className="muted" style={{ margin: 0 }}>{copy}</p>
+              <article className="soft-card milestone-card">
+                <p className="display">{year}</p>
+                <p className="muted">{copy}</p>
               </article>
             </Reveal>
           ))}
         </div>
       </section>
 
-      <section className="section" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+      <section className="achieve-grid">
         {achievements.map(([title, copy]) => (
           <article key={title} className="soft-card">
-            <h3 style={{ margin: 0, fontSize: 24 }}>{title}</h3>
-            <p className="muted" style={{ margin: "10px 0 0" }}>{copy}</p>
+            <h3>{title}</h3>
+            <p className="muted">{copy}</p>
           </article>
         ))}
       </section>

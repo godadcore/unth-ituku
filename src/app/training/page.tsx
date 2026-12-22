@@ -49,23 +49,29 @@ export default function TrainingPage() {
         </div>
       </section>
 
-      <section className="soft-card">
-        <p className="kicker">The nine programmes</p>
-        <ol style={{ margin: "14px 0 0", paddingLeft: 20, display: "grid", gap: 8 }}>
-          {historyProgrammes.map((name) => (
-            <li key={name}>{name}</li>
+      <section className="section">
+        <div className="section-label">
+          <p className="kicker">The nine programmes</p>
+          <h2>Listed in the hospital history.</h2>
+        </div>
+        <ol className="programme-grid">
+          {historyProgrammes.map((name, index) => (
+            <li key={name} className="soft-card programme-card">
+              <span>{String(index + 1).padStart(2, "0")}</span>
+              <strong>{name}</strong>
+            </li>
           ))}
         </ol>
       </section>
 
       <section className="section">
         <h2 style={{ fontSize: "clamp(32px, 4vw, 44px)", color: "white", margin: "0 0 16px" }}>Schools and programmes</h2>
-        <div style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))" }}>
+        <div className="school-grid">
         {schools.map((school) => (
           <Reveal key={school.name}>
-            <article className="soft-card" id={schoolIds[school.name]}>
-              <h2 style={{ margin: 0, fontSize: 28 }}>{school.name}</h2>
-              <p className="muted" style={{ margin: "12px 0 0" }}>{school.copy}</p>
+            <article className="soft-card school-card" id={schoolIds[school.name]}>
+              <h2>{school.name}</h2>
+              <p className="muted">{school.copy}</p>
             </article>
           </Reveal>
         ))}

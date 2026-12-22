@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { Reveal } from "@/components/reveal";
 import { adminUnits, departmentHeads, expandedManagement, leaders } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -38,7 +39,7 @@ export default function AdministrationPage() {
         </div>
       </section>
 
-      <section className="about-index">
+      <section className="about-index admin-index">
         {[
           ["#cmd", "Chief Medical Director", "The published profile of Prof. Obinna Onodugo."],
           ["#leadership", "Leadership team", "The offices named on the hospital leadership page."],
@@ -46,9 +47,9 @@ export default function AdministrationPage() {
           ["#heads", "Heads of department", "Names from the hospital heads of department page."],
           ["#units", "Hospital units", "Tenders, works, health visiting, projects, and legal."],
         ].map(([href, title, copy]) => (
-          <Link key={href} href={href} className="soft-card">
-            <h2 style={{ margin: 0, fontSize: 26 }}>{title}</h2>
-            <p className="muted" style={{ margin: "10px 0 0" }}>{copy}</p>
+          <Link key={href} href={href} className="soft-card index-card">
+            <h2>{title}</h2>
+            <p className="muted">{copy}</p>
           </Link>
         ))}
       </section>
@@ -66,7 +67,9 @@ export default function AdministrationPage() {
 
       <section className="leader-grid" id="leadership">
         {leaders.map((person) => (
-          <LeaderCard key={person.role} role={person.role} name={person.name} />
+          <Reveal key={person.role}>
+            <LeaderCard role={person.role} name={person.name} />
+          </Reveal>
         ))}
       </section>
 
@@ -74,7 +77,9 @@ export default function AdministrationPage() {
         <h2 style={{ fontSize: "clamp(32px, 4vw, 44px)", color: "white", margin: 0 }}>Management team</h2>
         <div className="leader-grid" style={{ marginTop: 16 }}>
           {expandedManagement.map((person) => (
-            <LeaderCard key={person.role} role={person.role} name={person.name} />
+            <Reveal key={person.role}>
+              <LeaderCard role={person.role} name={person.name} />
+            </Reveal>
           ))}
         </div>
       </section>
@@ -84,20 +89,22 @@ export default function AdministrationPage() {
         <p style={{ color: "white", margin: "10px 0 0", maxWidth: "62ch" }}>
           These names come from the hospital heads of department page. Offices left blank on that page are not given a name here.
         </p>
-        <div className="leader-grid" style={{ marginTop: 16 }}>
+        <div className="head-grid" style={{ marginTop: 16 }}>
           {departmentHeads.map((person) => (
-            <LeaderCard key={person.role} role={person.role} name={person.name} />
+            <Reveal key={person.role}>
+              <LeaderCard role={person.role} name={person.name} />
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="section" id="units" style={{ paddingBottom: 8 }}>
         <h2 style={{ fontSize: "clamp(32px, 4vw, 44px)", color: "white", margin: 0 }}>Administration units</h2>
-        <div className="leader-grid" style={{ marginTop: 16 }}>
+        <div className="unit-grid" style={{ marginTop: 16 }}>
           {adminUnits.map((unit) => (
-            <article key={unit.title} className="soft-card">
-              <h3 style={{ margin: 0, fontSize: 26 }}>{unit.title}</h3>
-              <p className="muted" style={{ margin: "10px 0 0" }}>{unit.copy}</p>
+            <article key={unit.title} className="soft-card unit-card">
+              <h3>{unit.title}</h3>
+              <p className="muted">{unit.copy}</p>
             </article>
           ))}
         </div>

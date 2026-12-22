@@ -22,18 +22,18 @@ export function ContactForm() {
   return (
     <form onSubmit={onSubmit} className="contact-form">
       <label>
-        <span className="sr-only">Your name</span>
-        <input required name="name" placeholder="Enter your name" />
+        <span>Name</span>
+        <input required name="name" autoComplete="name" placeholder="Enter your name" />
       </label>
       <label>
-        <span className="sr-only">Phone</span>
-        <input required name="phone" placeholder="Enter your phone number" />
+        <span>Phone</span>
+        <input required name="phone" type="tel" autoComplete="tel" placeholder="Enter your phone number" />
       </label>
       <label>
-        <span className="sr-only">Service</span>
+        <span>Service</span>
         <select name="service" defaultValue="">
           <option value="" disabled>
-            Service
+            Choose a service
           </option>
           {services.map((service) => (
             <option key={service.slug} value={service.name}>
@@ -43,7 +43,7 @@ export function ContactForm() {
         </select>
       </label>
       <label>
-        <span className="sr-only">Message</span>
+        <span>Message</span>
         <input required name="message" placeholder="Your message" />
       </label>
       <div className="contact-form-actions">

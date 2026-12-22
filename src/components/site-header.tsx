@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { hospital, nav, navMenus } from "@/lib/content";
 
 export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
@@ -11,18 +11,31 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
   const links = nav.filter((item) => item.href !== "/" && item.href !== "/contact");
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) closeButton.current?.focus();
     return () => {
       document.body.style.overflow = "";
     };
   }, [open]);
 
+  useEffect(() => {
+    if (!open) return;
+    function onKey(event: KeyboardEvent) {
+      if (event.key === "Escape") closeMobile();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   function closeMobile() {
     setOpen(false);
     setMobileGroup(null);
+    menuButton.current?.focus();
   }
 
   return (
@@ -63,6 +76,10 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
                   key={item.href}
                   className="nav-item"
                   onMouseEnter={() => setMenu(item.href)}
+                  onFocus={() => setMenu(item.href)}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node)) setMenu(null);
+                  }}
                 >
                   <Link
                     href={item.href}
@@ -91,6 +108,7 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
               Contact
             </Link>
             <button
+              ref={menuButton}
               type="button"
               className="menu-toggle"
               aria-expanded={open}
@@ -120,7 +138,7 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
                   <em>Ituku-Ozalla</em>
                 </span>
               </Link>
-              <button type="button" className="menu-close" onClick={closeMobile}>
+              <button ref={closeButton} type="button" className="menu-close" onClick={closeMobile}>
                 <span className="sr-only">Close menu</span>
                 <svg viewBox="0 0 24 24" aria-hidden="true">
                   <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />

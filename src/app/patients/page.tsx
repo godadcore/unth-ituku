@@ -38,16 +38,16 @@ export default function PatientsPage() {
         </div>
       </section>
 
-      <section className="section" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))" }}>
+      <section className="patient-grid">
         {[
           ["Emergency", "Open 24 hours, Monday to Sunday. Use the published hospital line."],
           ["Outpatient", "Adult outpatient clinics run Monday to Friday, 8am to 3.30pm. Be punctual at the agreed time."],
           ["Payment", "Pay for treatment promptly, or discuss difficulty with Medical Social Service or the UNTH Foundation."],
         ].map(([title, copy]) => (
           <Reveal key={title}>
-            <article className="soft-card">
-              <h2 style={{ margin: 0, fontSize: 30 }}>{title}</h2>
-              <p className="muted" style={{ margin: "12px 0 0" }}>{copy}</p>
+            <article className="soft-card patient-card">
+              <h2>{title}</h2>
+              <p className="muted">{copy}</p>
               {title === "Payment" ? (
                 <Link href="/foundation" className="text-link">Read the foundation note</Link>
               ) : null}
@@ -56,18 +56,18 @@ export default function PatientsPage() {
         ))}
       </section>
 
-      <section className="section" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", paddingBottom: 8 }}>
-        <div className="soft-card" style={{ background: "var(--green-deep)", color: "white" }}>
-          <h2 style={{ margin: 0, fontSize: 36 }}>Patient rights</h2>
-          <ul style={{ margin: "18px 0 0", paddingLeft: 18, display: "grid", gap: 10, color: "rgba(255,255,255,0.84)", lineHeight: 1.55 }}>
+      <section className="rights-grid">
+        <div className="soft-card rights-card">
+          <h2>Patient rights</h2>
+          <ul>
             {patientRights.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
         </div>
         <div className="soft-card">
-          <h2 style={{ margin: 0, fontSize: 36 }}>Patient responsibilities</h2>
-          <ul className="muted" style={{ margin: "18px 0 0", paddingLeft: 18, display: "grid", gap: 10 }}>
+          <h2>Patient responsibilities</h2>
+          <ul className="muted">
             {responsibilities.map((item) => (
               <li key={item}>{item}</li>
             ))}

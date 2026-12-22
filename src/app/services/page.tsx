@@ -25,32 +25,37 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      <section className="stack" style={{ marginTop: 14 }}>
-        {services.map((service) => (
+      <section className="service-board">
+        {services.map((service, index) => (
           <Reveal key={service.slug}>
-            <Link href={`/services/${service.slug}`} className="service-tile service-row">
+            <Link href={`/services/${service.slug}`} className="service-card">
               <div className="media">
-                <Image src={service.image} alt={service.imageAlt} fill sizes="220px" />
+                <Image src={service.image} alt={service.imageAlt} fill sizes="(max-width: 699px) 112px, (max-width: 1119px) 50vw, 280px" />
               </div>
-              <div className="copy" style={{ padding: "28px" }}>
-                <p className="kicker">{service.kicker}</p>
-                <h2 style={{ margin: "8px 0", fontSize: 36 }}>{service.name}</h2>
-                <p className="muted" style={{ margin: 0 }}>{service.summary}</p>
+              <div className="copy">
+                <p className="kicker">{String(index + 1).padStart(2, "0")} · {service.kicker}</p>
+                <h2>{service.name}</h2>
+                <p className="muted">{service.summary}</p>
+                <span className="service-card-open">Open the page</span>
               </div>
             </Link>
           </Reveal>
         ))}
       </section>
 
-      <section className="section" id="departments" style={{ paddingBottom: 12 }}>
-        <h2 style={{ fontSize: "clamp(32px, 4vw, 46px)", color: "white", margin: 0 }}>Departments named by the hospital</h2>
-        <div className="chip-row">
-          {departments.map((department) => (
-            <span key={department} className="chip">
-              {department}
-            </span>
-          ))}
+      <section className="soft-card dept-board" id="departments">
+        <div className="dept-board-head">
+          <div>
+            <p className="kicker">Named by the hospital</p>
+            <h2>Departments named by the hospital</h2>
+          </div>
+          <p className="muted">The featured services sit above. These names are listed with them.</p>
         </div>
+        <ul className="dept-list">
+          {departments.map((department) => (
+            <li key={department}>{department}</li>
+          ))}
+        </ul>
       </section>
     </main>
   );

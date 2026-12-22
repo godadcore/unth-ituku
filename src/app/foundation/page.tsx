@@ -36,22 +36,22 @@ export default function FoundationPage() {
         <FilmFrame title={films.foundation.title} src={films.foundation.src} />
       </section>
 
-      <section className="section" style={{ display: "grid", gap: 12, gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))" }}>
+      <section className="foundation-grid">
         <article className="soft-card">
-          <h2 style={{ margin: 0, fontSize: 26 }}>How a patient asks</h2>
-          <p className="muted" style={{ margin: "12px 0 0" }}>
+          <h2>How a patient asks</h2>
+          <p className="muted">
             The foundation FAQ says an indigent patient asks through the hospital Medical Social Service Department. The foundation does not provide the medical care. UNTH clinicians do.
           </p>
         </article>
         <article className="soft-card">
-          <h2 style={{ margin: 0, fontSize: 26 }}>Indigent Patient Fund</h2>
-          <p className="muted" style={{ margin: "12px 0 0" }}>
+          <h2>Indigent Patient Fund</h2>
+          <p className="muted">
             The foundation FAQ says this fund helps with hospital bills, medicines, surgery, diagnostic tests, and other essential costs. It also says over 40% of patients at UNTH are indigent.
           </p>
         </article>
         <article className="soft-card">
-          <h2 style={{ margin: 0, fontSize: 26 }}>Aku Ruo Uno</h2>
-          <p className="muted" style={{ margin: "12px 0 0" }}>
+          <h2>Aku Ruo Uno</h2>
+          <p className="muted">
             The foundation describes this endowment as support for healthcare and research at UNTH and across the South East. It says 70% of the principal is preserved, and 30% plus investment returns support designated programmes.
           </p>
         </article>
