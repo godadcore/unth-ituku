@@ -166,7 +166,8 @@ export type Service = {
   name: string;
   kicker: string;
   summary: string;
-  detail: string[];
+  facts: { label: string; value: string }[];
+  sections: { title: string; copy?: string; items?: string[] }[];
   image: string;
   imageAlt: string;
 };
@@ -176,11 +177,34 @@ export const services: Service[] = [
     slug: "emergency",
     name: "Emergency medicine",
     kicker: "Open 24 hours",
-    summary: "Emergency care for patients who need to be seen at once.",
-    detail: [
-      "The hospital publishes emergency service as open 24 hours, Monday to Sunday.",
-      "The emergency line on the hospital site is 0703 132 2008.",
-      "The hospital states that emergency treatment is not free.",
+    summary: "A Class I accident and emergency department, with doctors on seat through the day and night.",
+    facts: [
+      { label: "Hours", value: "24 hours, every day" },
+      { label: "Department", value: "Class I Accident and Emergency" },
+      { label: "Theatres", value: "Two casualty theatres" },
+      { label: "Phone", value: "0703 132 2008" },
+    ],
+    sections: [
+      {
+        title: "How the department works",
+        copy: "The hospital describes UNTH as operating a comprehensive Class I Accident and Emergency Department. Doctors are on seat for 24 hours, on a shift basis, and a list of specialists on duty must respond to emergency calls without delay.",
+        items: [
+          "Daily supervision by a full-time hospital consultant, a Chief Medical Officer, and a Chief Nursing Officer.",
+          "Three mobile phone lines for communication and for calling in the staff an emergency needs.",
+          "Doctors and nurses in the department are trained in trauma care and emergency care.",
+          "Medical and non-medical staff are expected to know basic life support.",
+        ],
+      },
+      {
+        title: "What happens on arrival",
+        copy: "The department page says every patient brought to Accident and Emergency is given prompt attention within 5 minutes of arrival. Patients who need emergency treatment are admitted and managed there.",
+        items: [
+          "Two casualty theatres, one for septic cases and one for clean cases.",
+          "A critical care unit inside the department for the first resuscitation of severely injured and critically ill patients.",
+          "A disaster plan that can be expanded in a mass casualty situation, with periodic drills.",
+          "The hospital states that emergency treatment is not free.",
+        ],
+      },
     ],
     image: "/photos/ambulance.jpg",
     imageAlt: "UNTH staff standing with a hospital ambulance",
@@ -189,12 +213,47 @@ export const services: Service[] = [
     slug: "cardiothoracic",
     name: "Cardiothoracic centre",
     kicker: "Centre of excellence",
-    summary: "Heart and chest care, including surgery that began here in 1974.",
-    detail: [
-      "The cardiothoracic unit of the Department of Surgery has functioned since the sixties.",
-      "In 1974, the first open heart surgery in Nigeria was performed at UNTH.",
-      "In 1984, UNTH was named a National Cardiothoracic Centre of Excellence.",
-      "Published service areas include cardiothoracic and vascular surgery, cardiology, cardiac anaesthesia, intensive care, theatre, pharmacy, laboratory medicine, and physiotherapy.",
+    summary: "Heart and chest care, including the open heart surgery that began here in 1974.",
+    facts: [
+      { label: "Open heart surgery", value: "1974" },
+      { label: "National centre", value: "1984" },
+      { label: "Building commissioned", value: "2000" },
+      { label: "Open heart cases, 1974 to 2000", value: "102" },
+    ],
+    sections: [
+      {
+        title: "The centre",
+        copy: "The cardiothoracic unit of the Department of Surgery has functioned since the sixties. In 1974 the first open heart surgery in Nigeria was performed there. The centre page says thoracic cases, open heart surgery, pacemaker insertion, and cardiac catheterization have since been handled as routine.",
+        items: [
+          "In 1984 UNTH was named a National Cardiothoracic Centre of Excellence.",
+          "In 2000 the building housing the centre in Enugu was commissioned.",
+          "The Kanu Heart Foundation visit to Nigeria was hosted by the centre in June 2003.",
+          "The published vision is to equip the centre with a Cath Lab and other equipment for cardiovascular evaluation and intervention.",
+        ],
+      },
+      {
+        title: "Service areas",
+        items: [
+          "Cardiothoracic and vascular surgery",
+          "Cardiology",
+          "Cardiac anaesthesia",
+          "Intensive care",
+          "Biomedical engineering",
+          "Theatre",
+          "Pharmacy",
+          "Laboratory medicine",
+          "Physiotherapy",
+          "Administration and support units",
+        ],
+      },
+      {
+        title: "Training published by the centre",
+        items: [
+          "From 1985 to 2009, thirteen cardiothoracic surgeons and about the same number of cardiologists were trained and certified as consultants.",
+          "From 2002 to 2008, ninety-one cardiothoracic and intensive care nurses were trained at the Cardiothoracic School of Nursing.",
+          "A 2005 partnership with Innova Children’s Heart Hospital in India led to training for more than ten UNTH staff.",
+        ],
+      },
     ],
     image: "/photos/theatre.jpg",
     imageAlt: "Cardiothoracic procedure room at UNTH",
@@ -203,13 +262,42 @@ export const services: Service[] = [
     slug: "ophthalmology",
     name: "Ophthalmology",
     kicker: "Eye care",
-    summary: "Eye care for patients, with continuing education for doctors.",
-    detail: [
-      "The hospital describes ophthalmology as quality eye care through clinical services.",
-      "The department also provides ophthalmic continuing medical education to doctors.",
-      "UNTH runs a Post Basic Ophthalmic Nursing School with a 12-month programme.",
-      "The department page says ophthalmology at UNTH came into being in 1977, first as a sub-department of Surgery.",
-      "Published sub-specialty units include paediatric ophthalmology and strabismus, glaucoma, public eye health, anterior segment and cornea, vitreo-retina, neuro-ophthalmology, oculoplasty, and low vision rehabilitation.",
+    summary: "Eye care, training, research, and community outreach, with subspecialty units.",
+    facts: [
+      { label: "Department began", value: "1977" },
+      { label: "Started as", value: "A sub-department of Surgery" },
+      { label: "Head of department", value: "Prof. Ifeoma Ezegwui" },
+      { label: "Nursing school", value: "12-month ophthalmic nursing" },
+    ],
+    sections: [
+      {
+        title: "History and aim",
+        copy: "The department page says ophthalmology at UNTH came into being in 1977, first as a sub-department of Surgery. The published goal is to grow into a full Institute of Ophthalmology. The mission is to make the department a hub of ophthalmic research, training, and clinical service in Nigeria and the West African sub-region.",
+      },
+      {
+        title: "Subspecialty units",
+        items: [
+          "Paediatric ophthalmology and strabismus",
+          "Glaucoma",
+          "Public eye health",
+          "Anterior segment and cornea",
+          "Vitreo-retina",
+          "Neuro-ophthalmology",
+          "Oculoplasty",
+          "Low vision rehabilitation",
+        ],
+      },
+      {
+        title: "Training, research, and outreach",
+        items: [
+          "Undergraduate teaching so medical graduates can work in primary eye care.",
+          "Residency training for doctors becoming ophthalmologists.",
+          "Continuing medical education for doctors and allied professionals.",
+          "Community eye outreaches and public enlightenment on eye care.",
+          "Research includes a refractive error study in children in the South East, supported by TETFund, and the H3 Africa glaucoma genetics study.",
+          "Published collaborations include the Commonwealth Eye Health Consortium, Aravind Eye Hospital, and LV Prasad Eye Institute.",
+        ],
+      },
     ],
     image: "/photos/clinicians.jpg",
     imageAlt: "UNTH clinicians in a hospital corridor at Ituku-Ozalla",
@@ -218,12 +306,41 @@ export const services: Service[] = [
     slug: "paediatrics",
     name: "Paediatrics",
     kicker: "Child health",
-    summary: "Specialist care and training in paediatrics and child health.",
-    detail: [
-      "The hospital trains specialists in paediatrics and child health and provides clinical service for children.",
-      "The Institute of Child Health was established in 1987.",
-      "Published institute services include a child health clinic, growth monitoring, school health, nutrition rehabilitation, counselling, and community outreach.",
-      "Institute of Child Health services run Mondays to Fridays.",
+    summary: "Child health clinics, wards, emergency care, and residency training.",
+    facts: [
+      { label: "Full department", value: "1973" },
+      { label: "Residency training", value: "From 1977" },
+      { label: "Head of department", value: "Prof. Anthony N. Ikefuna" },
+      { label: "Institute of Child Health", value: "1987" },
+    ],
+    sections: [
+      {
+        title: "The department",
+        copy: "The department page says paediatrics began as a sub-department of Medicine in 1967 and became a full department in 1973. Residency training started in 1977. The page says the department currently has honorary consultants, a hospital consultant, lecturers, resident doctors, and house officers.",
+        items: [
+          "Vision: to be one of the best centres for postgraduate training in paediatrics in Nigeria and beyond.",
+          "Mission includes training specialists, rendering clinical service, and supporting teaching.",
+          "The residency programme runs for six years, in junior and senior stages.",
+        ],
+      },
+      {
+        title: "Firms and clinics",
+        items: [
+          "Neonatal medicine, emergency paediatrics, endocrine and metabolic disorders, cardiology, and adolescent health.",
+          "Nephrology, neurology, haematology and oncology, infectious diseases, gastroenterology, respirology, general paediatrics, and community paediatrics.",
+          "Specialty clinics include cardiac, haematology and oncology, adolescent, neurology, nephrology, HIV and infectious disease, neonatology, pulmonology, endocrinology, gastroenterology, and community paediatrics.",
+          "Published clinic days run from Monday to Friday across those specialty clinics.",
+        ],
+      },
+      {
+        title: "Facilities and the Institute of Child Health",
+        items: [
+          "Children Emergency Room beside the main casualty.",
+          "Children’s outpatient clinic, neonatal clinic, newborn special care unit, and wards 6A and 6B.",
+          "The Institute of Child Health was established in 1987. Its services run Monday to Friday.",
+          "Institute services include a child health clinic, growth monitoring, school health, nutrition rehabilitation, counselling, health education, and community outreach.",
+        ],
+      },
     ],
     image: "/photos/wards.jpg",
     imageAlt: "Aerial view of UNTH ward blocks at Ituku-Ozalla",
@@ -232,10 +349,31 @@ export const services: Service[] = [
     slug: "dentistry",
     name: "Restorative dentistry",
     kicker: "Dental care",
-    summary: "Restorative dental care, supported by preventive dentistry.",
-    detail: [
-      "The hospital describes dentistry as restorative dental care using high quality dental materials.",
-      "Preventive dentistry is listed among the hospital departments.",
+    summary: "Restorative dental care, one of the clinical dental services at UNTH.",
+    facts: [
+      { label: "Head of department", value: "Prof. Christopher I. Udoye" },
+      { label: "Service arm", value: "One of five clinical dental services" },
+      { label: "Related department", value: "Preventive dentistry" },
+      { label: "Phone", value: "0703 132 2008" },
+    ],
+    sections: [
+      {
+        title: "What the department publishes",
+        copy: "The restorative dentistry page says the department renders restorative dental care as part of a person’s wider health care. It shares the vision and mission of UNTH. The department mission is prompt restorative care using proven treatments and high quality dental materials.",
+      },
+      {
+        title: "Services named by the department",
+        items: [
+          "Conservation",
+          "Endodontics",
+          "Removable partial and full denture prostheses",
+          "Fixed partial denture prosthodontics",
+        ],
+      },
+      {
+        title: "Who the page names",
+        copy: "The department page names Prof. Christopher I. Udoye as head, with consultant, resident, dental surgery, and administrative staff. Preventive dentistry is listed separately among the hospital departments. The heads of department page names Prof. Abigail Ezi Akaji for preventive dentistry.",
+      },
     ],
     image: "/photos/wards.jpg",
     imageAlt: "Aerial view of UNTH ward blocks at Ituku-Ozalla",
@@ -244,10 +382,43 @@ export const services: Service[] = [
     slug: "physiotherapy",
     name: "Physiotherapy",
     kicker: "Movement and function",
-    summary: "Treatment to maintain and restore movement and function.",
-    detail: [
-      "The hospital describes physiotherapy as treatment to maintain and restore maximum movement and function.",
-      "Physiotherapy is also listed among the service areas of the cardiothoracic centre.",
+    summary: "Assessment and treatment to restore movement and function.",
+    facts: [
+      { label: "Head of department", value: "Dr. Nwigwe E.C." },
+      { label: "Seminar", value: "Every Tuesday" },
+      { label: "Department meeting", value: "Second Tuesday of the month" },
+      { label: "Referral", value: "GOPD, clinics, wards, and other hospitals" },
+    ],
+    sections: [
+      {
+        title: "What the department does",
+        copy: "The physiotherapy page describes the work as treatment of disease, physical dysfunction, or injury, using physical and chemical methods and therapeutic exercise, to restore movement and function. The published goal is holistic, evidence-based rehabilitation.",
+        items: [
+          "Peripheral nerve injuries",
+          "Stroke",
+          "Orthopaedic conditions and sports injuries",
+          "Cardiorespiratory conditions, including asthma and pulmonary tuberculosis",
+        ],
+      },
+      {
+        title: "Units",
+        items: [
+          "Adult neurology and medicine, including stroke care.",
+          "Orthopaedics, with pre-operative and post-operative care.",
+          "Paediatrics and obstetrics and gynaecology.",
+          "Cardiopulmonary and intensive care, including care before and after major surgery.",
+          "NHIS patients need a referral from the NHIS office in the hospital.",
+        ],
+      },
+      {
+        title: "Clinic pattern and training",
+        copy: "The department publishes a weekday pattern of clinics, outpatient care, inpatient care, and ward rounds across those units. Intensive care cover is listed as inpatient through the week.",
+        items: [
+          "A departmental seminar is held every Tuesday.",
+          "The department trains physiotherapy interns and takes clinical postings from medical rehabilitation students, nurses, and dietitians.",
+          "Physiotherapy is also listed among the service areas of the cardiothoracic centre.",
+        ],
+      },
     ],
     image: "/photos/staff.jpg",
     imageAlt: "UNTH staff in clinical uniform reviewing notes",
@@ -256,12 +427,39 @@ export const services: Service[] = [
     slug: "pharmacy",
     name: "Pharmacy",
     kicker: "Medicines",
-    summary: "Pharmaceutical services, prescription assessment, and counselling.",
-    detail: [
-      "The pharmacy page says the Pharmacists Council of Nigeria rated the department among the best in the federation in June 2010.",
-      "Published work includes clinical assessment of a prescription, costing, dispensing, and counselling on medicine use.",
-      "The hospital lists thirteen pharmacy outlets near clinics and wards, and pharmacies at the outposts in Abagana, Obukpa, and Isuochi.",
-      "A drug information service is published for the institution and the general public.",
+    summary: "Prescription assessment, dispensing, counselling, and pharmacy outlets across the hospital.",
+    facts: [
+      { label: "Council rating", value: "Among the best in June 2010" },
+      { label: "Outlets", value: "Thirteen near clinics and wards" },
+      { label: "Outposts", value: "Abagana, Obukpa, and Isuochi" },
+      { label: "Head, from the heads page", value: "Pharm. Mrs. Chinelo Ozumba" },
+    ],
+    sections: [
+      {
+        title: "Pharmaceutical services",
+        copy: "The pharmacy page says the Pharmacists Council of Nigeria rated the department as one of the best in the federation in June 2010. All pharmacies and stores are described as manned by qualified pharmacists.",
+        items: [
+          "Clinical assessment of a prescription and costing",
+          "Dispensing of medicine and sundries",
+          "Counselling on medicine use",
+          "A drug information service for the hospital and the public",
+        ],
+      },
+      {
+        title: "Units named by the department",
+        items: [
+          "Administrative pharmacy block, casualty pharmacy, and children and outpatient pharmacy",
+          "Compounding, medical outpatient pharmacy, and skin and ENT pharmacy",
+          "Drug information centre, GOPD pharmacy, and HIV clinic pharmacy",
+          "Inpatient medical and surgical pharmacies, and ICU cardiothoracic pharmacy",
+          "NHIS pharmacy, oncology pharmacy, main stores, and quality control",
+          "Theatre pharmacy and a unit dose dispensing pilot",
+        ],
+      },
+      {
+        title: "Oncology pharmacy",
+        copy: "The oncology pharmacy page says this arm holds cytotoxic drugs and serves hospitals, clinics, and health centres in the South East. It says oral morphine for palliative care is available in immediate-release liquid and tablet form, and in a controlled-release tablet.",
+      },
     ],
     image: "/photos/campus.jpg",
     imageAlt: "Aerial view of the UNTH entrance at Ituku-Ozalla",
@@ -270,12 +468,39 @@ export const services: Service[] = [
     slug: "outpatient",
     name: "General outpatient",
     kicker: "First clinic visit",
-    summary: "Outpatient services for clients of the teaching hospital.",
-    detail: [
-      "The general outpatient page says the department gives primary medical care to outpatient adults from 18 years and above.",
-      "Clinics open Monday to Friday, from 8am to 3.30pm, except public holidays.",
-      "The page names three locations: Ituku-Ozalla, the Federal Secretariat complex in Enugu for UNTH NHIS enrollees, and the old-site sick bay for staff and students of the UNTH schools.",
-      "Patients without a referral who are not in an emergency start here, and the department then refers specialist care.",
+    summary: "The first clinic for patients who are not in an emergency and do not have a referral.",
+    facts: [
+      { label: "Clinic hours", value: "Monday to Friday, 8am to 3.30pm" },
+      { label: "Main site", value: "Ituku-Ozalla" },
+      { label: "Other locations", value: "Federal Secretariat and old-site sick bay" },
+      { label: "Department since", value: "Family Medicine, 27 May 2015" },
+    ],
+    sections: [
+      {
+        title: "Who starts here",
+        copy: "The GOPD page says the department gives primary care to outpatient adults from 18 years and above. It also says clients below 18 start at the children’s outpatient clinics, and emergencies start at Accident and Emergency. Patients who need a specialist and do not have a current referral start here and are then referred.",
+        items: [
+          "Main clinic at Ituku-Ozalla.",
+          "Federal Secretariat complex, Independence Layout, Enugu, for UNTH NHIS enrollees only.",
+          "Old-site sick bay for staff and students of the UNTH schools.",
+          "Clinics open Monday to Friday, 8am to 3.30pm, except public holidays.",
+        ],
+      },
+      {
+        title: "Services and the visit",
+        items: [
+          "Weekday adult outpatient consultation and treatment.",
+          "Primary care for NHIS enrollees.",
+          "Medical examination and fitness certification, including pre-employment checks.",
+          "Health education from the hospital health education unit.",
+          "New patients obtain a card at medical records, pay at the revenue point, and are scheduled by nurses.",
+          "After consultation, patients may be sent to pharmacy, laboratory, a specialist clinic, physiotherapy, or the dietitian.",
+        ],
+      },
+      {
+        title: "Family Medicine",
+        copy: "The hospital created the Department of Family Medicine on 27 May 2015 to take on the former general outpatient department. That department runs the general outpatient clinic, the NHIS clinic, the clinic at the Federal Secretariat, the mini clinic at the old site, and the rural health unit at Obukpa. The family medicine page names Dr. John Nnaemeka Ofoedu as head of department.",
+      },
     ],
     image: "/photos/clinicians.jpg",
     imageAlt: "UNTH clinical team in a bright hospital corridor",

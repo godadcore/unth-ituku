@@ -43,11 +43,27 @@ async function ServiceDetail({ params }: { params: Promise<{ slug: string }> }) 
           <Image src={service.image} alt={service.imageAlt} fill sizes="40vw" priority />
         </div>
       </section>
-      <section className="stack" style={{ margin: "14px 0 8px" }}>
-        {service.detail.map((line) => (
-          <p key={line} className="soft-card" style={{ margin: 0, lineHeight: 1.7 }}>
-            {line}
-          </p>
+      <section className="service-facts">
+        {service.facts.map((fact) => (
+          <article key={fact.label}>
+            <p className="kicker">{fact.label}</p>
+            <strong>{fact.value}</strong>
+          </article>
+        ))}
+      </section>
+      <section className="stack" style={{ margin: "0 0 8px" }}>
+        {service.sections.map((section) => (
+          <article key={section.title} className="service-block">
+            <h2>{section.title}</h2>
+            {section.copy ? <p>{section.copy}</p> : null}
+            {section.items ? (
+              <ul>
+                {section.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
+          </article>
         ))}
       </section>
     </main>
