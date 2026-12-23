@@ -8,6 +8,22 @@ Public repository: [github.com/godadcore/unth-ituku](https://github.com/godadcor
 
 ![Cover](docs/01-cover.png)
 
+## What was built
+
+This is unofficial work. It is not the hospital's live website.
+
+The concept turns the hospital site into a card-on-canvas layout in the crest green. Each page sits on a pale card, with the hospital green around it. The crest, the photographs published by UNTH, and the facts from the hospital pages stay in place.
+
+The home page opens with the hospital line, Service to humanity, the glass cross, and the emergency call button. The glass cross stays whole. It breathes on a slow loop, then soft rings fade into the card. Hover brings those rings closer. Reduced motion stops the breath and hides the rings.
+
+The same opening is shown on iPhone 17 with the full card on the screen: the crest, the headline, the glass cross, Specialist care, taught here, and Call 0703 132 2008. The phone menu opens over the page and leaves the page in view.
+
+Pages cover the hospital story, administration, services, patients, education, news, the foundation, and contact. A missing address keeps the crest, a way home, and the hospital phone line.
+
+Hospital settings, services, news, and schools can be edited in Sanity. The site reads that content when it builds. If Sanity is empty, the same published copy stays in the project.
+
+The slides below are screenshots of this concept, placed in a MacBook Pro and an iPhone 17.
+
 ## Walkthrough
 
 [![Walkthrough preview](docs/walkthrough.gif)](docs/walkthrough.mp4)
@@ -22,24 +38,39 @@ The live hospital site, then this concept. The full comparison is [docs/before-a
 
 ## Showcase
 
-![The glass cross stays whole and breathes](docs/02-cross.png)
-![The same opening on a phone](docs/03-mobile.png)
+![Home](docs/01-cover.png)
+
+The home page on a MacBook Pro. The opening card holds the crest, the headline, the glass cross, and the call button.
+
+![The glass cross](docs/02-cross.png)
+
+The glass cross stays whole and breathes. Soft rings fade into the card.
+
+![iPhone 17](docs/03-mobile.png)
+
+The full opening on iPhone 17. The whole card is on the screen, including the call button. The second phone shows the menu open.
+
 ![Services](docs/04-services.png)
+
+Centres and services, department by department, with the hospital photographs.
+
 ![About](docs/05-about.png)
+
+The About page follows the hospital listing: history, milestones, leadership, gallery, and contact.
+
 ![Contact](docs/06-contact.png)
+
+The contact card. The service list opens on the card. The form opens an email. It does not book a clinic slot.
+
 ![Not found](docs/07-missing.png)
+
+A missing page keeps the crest, the way home, and the hospital phone line.
+
 ![The kit](docs/08-kit.png)
-![All slides](docs/board.png)
 
-## What was built
+Crest green, the hospital mark, Plus Jakarta Sans, and the call buttons. The phone shows the services page.
 
-This is unofficial work. It is not the hospital's live website.
-
-The layout is a card-on-canvas board in the hospital green. The navigation sits inside the opening card. The hospital crest, photographs published by UNTH, and facts from the hospital pages stay in place. The glass cross, heart, eye, and tooth are illustration assets made for this concept and coloured to the crest.
-
-On the home page the glass cross stays whole. It breathes on a slow loop, then soft rings fade into the card. Hover brings those rings closer. Reduced motion stops the breath and hides the rings.
-
-Hospital settings, services, news, and schools are stored in Sanity. The site reads that content when it builds. If Sanity is empty, the same published copy stays in the project.
+![All eight slides](docs/board.png)
 
 ## Pages
 
@@ -55,6 +86,17 @@ Hospital settings, services, news, and schools are stored in Sanity. The site re
 - A not-found page
 - Studio, at `/studio`, for editing the Sanity content
 
+## What changed from the live site
+
+- The pages use one card layout and the crest green, so the hospital mark stays visible on every page
+- The opening keeps the published welcome and the emergency number, with the glass cross as the centre of the card
+- Service pages stay short and keep the photographs
+- The visit guide uses published next steps only. It does not estimate a fee
+- The contact form opens an email. It does not book a clinic slot
+- The service list is a custom menu. When the footer is close, the list opens upward so the footer stays clear
+- Side space stays at 20 pixels on a phone, 32 pixels on a tablet, and 48 pixels on a wide screen
+- Videos pause when you leave the page
+
 ## Run locally
 
 ```bash
@@ -69,14 +111,6 @@ The Sanity project id and dataset are in `.env.example`. A write token is only n
 ```bash
 npx tsx scripts/seed-sanity.ts
 ```
-
-## How it works
-
-The site is a Next.js app. Pages share one header, one footer, and the hospital green. Service pages stay short and keep the photographs. The visit guide uses published next steps only. It does not estimate a fee.
-
-The contact form opens an email. It does not book a clinic slot. The service list is a custom menu. When the footer is close, the list opens upward so the footer stays clear.
-
-Videos pause when you leave the page.
 
 ## Things to know
 
