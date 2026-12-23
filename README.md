@@ -4,6 +4,8 @@ A multi-page website concept for the University of Nigeria Teaching Hospital, It
 
 Designed and built by Bodunde Emmanuel.
 
+Public repository: [github.com/godadcore/unth-ituku](https://github.com/godadcore/unth-ituku)
+
 ![Cover](docs/01-cover.png)
 
 ## Walkthrough
