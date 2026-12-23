@@ -10,7 +10,13 @@ Designed and built by Bodunde Emmanuel.
 
 [![Walkthrough preview](docs/walkthrough.gif)](docs/walkthrough.mp4)
 
-The full walkthrough is [docs/walkthrough.mp4](docs/walkthrough.mp4).
+The full walkthrough is [docs/walkthrough.mp4](docs/walkthrough.mp4). The same file is on the site at `/media/walkthrough.mp4`.
+
+## Before and after
+
+[![Before and after preview](docs/before-after.gif)](docs/before-after.mp4)
+
+The live hospital site, then this concept. The full comparison is [docs/before-after.mp4](docs/before-after.mp4), and it is also on the site at `/media/before-after.mp4`.
 
 ## Showcase
 
@@ -31,6 +37,8 @@ The layout is a card-on-canvas board in the hospital green. The navigation sits 
 
 On the home page the glass cross stays whole. It breathes on a slow loop, then soft rings fade into the card. Hover brings those rings closer. Reduced motion stops the breath and hides the rings.
 
+Hospital settings, services, news, and schools are stored in Sanity. The site reads that content when it builds. If Sanity is empty, the same published copy stays in the project.
+
 ## Pages
 
 - Home, with the welcome address, the hospital story videos, the photograph rail, the visit guide, and the contact card
@@ -43,6 +51,7 @@ On the home page the glass cross stays whole. It breathes on a slow loop, then s
 - UNTH Foundation
 - Contact
 - A not-found page
+- Studio, at `/studio`, for editing the Sanity content
 
 ## Run locally
 
@@ -52,6 +61,12 @@ npm run dev -- -H 127.0.0.1 -p 4317
 ```
 
 Open `http://127.0.0.1:4317`.
+
+The Sanity project id and dataset are in `.env.example`. A write token is only needed to seed content again:
+
+```bash
+npx tsx scripts/seed-sanity.ts
+```
 
 ## How it works
 

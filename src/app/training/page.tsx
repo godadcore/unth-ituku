@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Reveal } from "@/components/reveal";
-import { schools } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Education and training",
@@ -33,7 +33,8 @@ const historyProgrammes = [
   "Medical Records",
 ];
 
-export default function TrainingPage() {
+export default async function TrainingPage() {
+  const { schools } = await getSiteContent();
   return (
     <main className="site-shell">
       <section className="page-hero">

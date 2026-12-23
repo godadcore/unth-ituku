@@ -1,8 +1,12 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { hospital, nav } from "@/lib/content";
+import { useSiteContent } from "@/components/content-provider";
+import { nav } from "@/lib/content";
 
 export function SiteFooter() {
+  const { hospital } = useSiteContent();
   return (
     <footer className="board-card footer-card">
       <div className="footer-panel">

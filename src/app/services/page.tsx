@@ -2,14 +2,15 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
-import { departments, services } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Services",
   description: "Clinical services and departments at UNTH Ituku-Ozalla.",
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const { departments, services } = await getSiteContent();
   return (
     <main className="site-shell">
       <section className="page-hero">

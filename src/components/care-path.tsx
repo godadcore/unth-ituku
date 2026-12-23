@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { careSteps } from "@/lib/content";
+import { useSiteContent } from "@/components/content-provider";
 
 const photos = [
   { src: "/photos/gate.jpg", alt: "UNTH entrance at Ituku-Ozalla" },
@@ -12,6 +12,7 @@ const photos = [
 ];
 
 export function CarePath() {
+  const { careSteps } = useSiteContent();
   const [active, setActive] = useState(0);
 
   useEffect(() => {

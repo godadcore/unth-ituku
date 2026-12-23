@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { RailArrow } from "@/components/rail-arrow";
-import { services } from "@/lib/content";
+import { useSiteContent } from "@/components/content-provider";
 
 const art: Record<string, string> = {
   emergency: "/art/emergency.png",
@@ -23,6 +23,7 @@ const shortNames: Record<string, string> = {
 };
 
 export function ServiceRail() {
+  const { services } = useSiteContent();
   const [active, setActive] = useState(2);
   const rail = useRef<HTMLDivElement>(null);
   const featured = services.slice(0, 5);

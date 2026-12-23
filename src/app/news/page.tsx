@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { news } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "News and events",
   description: "News and events published by the University of Nigeria Teaching Hospital.",
 };
 
-export default function NewsPage() {
+export default async function NewsPage() {
+  const { news } = await getSiteContent();
   return (
     <main className="site-shell">
       <section className="page-hero">

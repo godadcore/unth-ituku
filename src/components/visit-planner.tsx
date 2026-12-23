@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useState } from "react";
-import { hospital } from "@/lib/content";
+import { useSiteContent } from "@/components/content-provider";
 
 const reasons = [
   {
@@ -32,6 +32,7 @@ const reasons = [
 ];
 
 export function VisitPlanner() {
+  const { hospital } = useSiteContent();
   const [reason, setReason] = useState(reasons[0].id);
   const current = reasons.find((item) => item.id === reason) ?? reasons[0];
 

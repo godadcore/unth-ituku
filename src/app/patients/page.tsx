@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
-import { hospital, patientRights } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Patients",
@@ -18,7 +18,8 @@ const responsibilities = [
   "Know that emergency treatment is not free.",
 ];
 
-export default function PatientsPage() {
+export default async function PatientsPage() {
+  const { hospital, patientRights } = await getSiteContent();
   return (
     <main className="site-shell">
       <section className="page-hero">

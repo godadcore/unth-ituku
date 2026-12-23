@@ -2,9 +2,10 @@
 
 import { FormEvent, useState } from "react";
 import { ServiceSelect } from "@/components/service-select";
-import { hospital, services } from "@/lib/content";
+import { useSiteContent } from "@/components/content-provider";
 
 export function ContactForm() {
+  const { hospital, services } = useSiteContent();
   const [sent, setSent] = useState(false);
 
   function onSubmit(event: FormEvent<HTMLFormElement>) {

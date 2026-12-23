@@ -3,10 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { hospital, services } from "@/lib/content";
+import { services as fallbackServices } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 
 export function generateStaticParams() {
-  return services.map((service) => ({ slug: service.slug }));
+  return fallbackServices.map((service) => ({ slug: service.slug }));
 }
 
 export async function generateMetadata({
@@ -15,12 +16,14 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
+  const { services } = await getSiteContent();
   const service = services.find((item) => item.slug === slug);
   return { title: service?.name ?? "Service" };
 }
 
 async function ServiceDetail({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const { hospital, services } = await getSiteContent();
   const service = services.find((item) => item.slug === slug);
   if (!service) notFound();
 

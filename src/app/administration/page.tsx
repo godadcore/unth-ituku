@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
-import { adminUnits, departmentHeads, expandedManagement, leaders } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Administration",
@@ -23,7 +23,8 @@ function LeaderCard({ role, name }: { role: string; name: string }) {
   );
 }
 
-export default function AdministrationPage() {
+export default async function AdministrationPage() {
+  const { adminUnits, departmentHeads, expandedManagement, leaders } = await getSiteContent();
   return (
     <main className="site-shell">
       <section className="page-hero">

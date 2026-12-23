@@ -4,10 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { hospital, nav, navMenus } from "@/lib/content";
+import { useSiteContent } from "@/components/content-provider";
+import { nav, navMenus } from "@/lib/content";
 
 export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
   const pathname = usePathname();
+  const { hospital } = useSiteContent();
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
   const [mobileGroup, setMobileGroup] = useState<string | null>(null);

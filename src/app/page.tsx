@@ -8,9 +8,10 @@ import { ServiceRail } from "@/components/service-rail";
 import { SiteHeader } from "@/components/site-header";
 import { StoryBoard } from "@/components/story-board";
 import { VisitPlanner } from "@/components/visit-planner";
-import { films, hospital, publishedFacts } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { films, hospital, publishedFacts } = await getSiteContent();
   return (
     <main className="board">
       <section className="board-card hero-card">

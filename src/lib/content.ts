@@ -648,6 +648,33 @@ export const patientRights = [
   "A way to complain about the service received.",
 ];
 
+export type Hospital = typeof hospital;
+export type NewsItem = (typeof news)[number];
+export type School = (typeof schools)[number];
+export type Person = { role: string; name: string };
+export type AdminUnit = { title: string; copy: string };
+export type GalleryShot = (typeof gallery)[number];
+export type CareStep = (typeof careSteps)[number];
+export type Fact = (typeof publishedFacts)[number];
+
+export type SiteContent = {
+  hospital: Hospital;
+  films: typeof films;
+  gallery: GalleryShot[];
+  leaders: Person[];
+  expandedManagement: Person[];
+  departmentHeads: Person[];
+  adminUnits: AdminUnit[];
+  publishedFacts: Fact[];
+  careSteps: CareStep[];
+  services: Service[];
+  schools: School[];
+  news: NewsItem[];
+  values: string[];
+  patientRights: string[];
+  departments: string[];
+};
+
 export const departments = [
   "Emergency Medicine",
   "Anaesthesia",
@@ -675,3 +702,22 @@ export const departments = [
   "Nutrition and Dietetics",
   "Medical Social Works",
 ];
+
+export const fallbackContent: SiteContent = {
+  hospital,
+  films,
+  gallery,
+  leaders,
+  expandedManagement,
+  departmentHeads,
+  adminUnits,
+  publishedFacts,
+  careSteps,
+  services,
+  schools,
+  news,
+  values,
+  patientRights,
+  departments,
+};
+

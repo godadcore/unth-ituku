@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FilmFrame } from "@/components/film-frame";
 import { Reveal } from "@/components/reveal";
-import { films, gallery, hospital, values } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "About",
@@ -43,7 +43,8 @@ const achievements = [
   ["Neurosurgery", "The neurosurgical unit handles neurological procedures and associated cases."],
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const { films, gallery, hospital, values } = await getSiteContent();
   return (
     <main className="site-shell">
       <section className="page-hero">

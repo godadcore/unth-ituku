@@ -3,9 +3,11 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { RailArrow } from "@/components/rail-arrow";
-import { news } from "@/lib/content";
+import { useSiteContent } from "@/components/content-provider";
+import type { NewsItem } from "@/lib/content";
 
-const stories = [
+function storiesFrom(news: NewsItem[]) {
+  return [
   {
     tab: "Campus",
     title: "The permanent site at Ituku-Ozalla.",
@@ -41,19 +43,22 @@ const stories = [
   },
   {
     tab: "Hospital news",
-    title: news[0].title,
-    copy: news[0].copy,
-    points: [news[1].title, news[2].title, news[3].title],
+    title: news[0]?.title || "Hospital news",
+    copy: news[0]?.copy || "",
+    points: [news[1]?.title, news[2]?.title, news[3]?.title].filter((item): item is string => Boolean(item)),
     left: "/photos/training.jpg",
     leftAlt: "A trainee during UNTH internship preparation",
     right: "/photos/staff.jpg",
     rightAlt: "UNTH nurses reviewing a patient folder",
     caption: "Training and ward photographs that sit beside the published news.",
-    href: news[0].href,
+    href: news[0]?.href,
   },
-];
+  ];
+}
 
 export function StoryBoard() {
+  const { news } = useSiteContent();
+  const stories = storiesFrom(news);
   const [index, setIndex] = useState(0);
   const [split, setSplit] = useState(52);
   const [canDrag, setCanDrag] = useState(false);

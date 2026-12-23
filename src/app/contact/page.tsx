@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ContactForm } from "@/components/contact-form";
-import { hospital } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "Contact",
   description: "Contact the University of Nigeria Teaching Hospital, Ituku-Ozalla.",
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const { hospital } = await getSiteContent();
   return (
     <main className="board">
       <section className="board-card consult-card">

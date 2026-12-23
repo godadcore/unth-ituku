@@ -1,14 +1,15 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { FilmFrame } from "@/components/film-frame";
-import { films } from "@/lib/content";
+import { getSiteContent } from "@/lib/cms";
 
 export const metadata: Metadata = {
   title: "UNTH Foundation",
   description: "Published work of the UNTH Foundation in patient support, sanitation, and an endowment fund.",
 };
 
-export default function FoundationPage() {
+export default async function FoundationPage() {
+  const { films } = await getSiteContent();
   return (
     <main className="site-shell">
       <section className="page-hero">
