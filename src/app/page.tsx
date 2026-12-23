@@ -9,6 +9,7 @@ import { SiteHeader } from "@/components/site-header";
 import { StoryBoard } from "@/components/story-board";
 import { VisitPlanner } from "@/components/visit-planner";
 import { getSiteContent } from "@/lib/cms";
+import { ArrowMark } from "@/components/arrow-mark";
 
 export default async function HomePage() {
   const { films, hospital, publishedFacts } = await getSiteContent();
@@ -31,7 +32,7 @@ export default async function HomePage() {
             <p>The permanent site sits 21 kilometres from Enugu. Call the hospital for emergency care.</p>
             <a href={hospital.phoneHref} className="cta-pill dark">
               Call {hospital.phoneDisplay}
-              <span aria-hidden>↗</span>
+              <span aria-hidden><ArrowMark /></span>
             </a>
           </div>
         </div>
@@ -47,7 +48,7 @@ export default async function HomePage() {
           </p>
           <Link href="/about" className="cta-pill">
             Hospital story
-            <span aria-hidden>↗</span>
+            <span aria-hidden><ArrowMark /></span>
           </Link>
         </div>
         <div className="stat-band">
@@ -88,7 +89,7 @@ export default async function HomePage() {
         <div className="section-action">
           <Link href="/services" className="cta-pill dark">
             All services
-            <span aria-hidden>↗</span>
+            <span aria-hidden><ArrowMark /></span>
           </Link>
         </div>
       </section>
@@ -100,7 +101,7 @@ export default async function HomePage() {
           <p className="muted">These pictures come from pages the hospital has published. Each card names the place or the work shown.</p>
           <Link href="/training" className="cta-pill outline">
             See training
-            <span aria-hidden>↗</span>
+            <span aria-hidden><ArrowMark /></span>
           </Link>
         </div>
         <PeopleRail />

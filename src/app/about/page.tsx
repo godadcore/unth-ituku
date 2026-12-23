@@ -4,6 +4,7 @@ import Link from "next/link";
 import { FilmFrame } from "@/components/film-frame";
 import { Reveal } from "@/components/reveal";
 import { getSiteContent } from "@/lib/cms";
+import { ArrowMark } from "@/components/arrow-mark";
 
 export const metadata: Metadata = {
   title: "About",
@@ -149,7 +150,7 @@ export default async function AboutPage() {
         </p>
         <Link href="/administration" className="cta-pill dark" style={{ marginTop: 8 }}>
           Open administration
-          <span aria-hidden>↗</span>
+          <span aria-hidden><ArrowMark /></span>
         </Link>
       </section>
 

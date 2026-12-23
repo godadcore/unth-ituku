@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/reveal";
 import { getSiteContent } from "@/lib/cms";
+import { ArrowMark } from "@/components/arrow-mark";
 
 export const metadata: Metadata = {
   title: "Patients",
@@ -31,7 +32,7 @@ export default async function PatientsPage() {
           </p>
           <a href={hospital.phoneHref} className="cta-pill dark" style={{ marginTop: 22 }}>
             Call the hospital
-            <span aria-hidden>↗</span>
+            <span aria-hidden><ArrowMark /></span>
           </a>
         </div>
         <div className="page-hero-photo">

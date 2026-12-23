@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { ArrowMark } from "@/components/arrow-mark";
 
 type Option = { value: string; label: string };
 
@@ -36,7 +37,15 @@ export function ServiceSelect({
     const footer = document.querySelector(".footer-card");
     const floor = footer ? Math.min(window.innerHeight, footer.getBoundingClientRect().top) : window.innerHeight;
     const spaceBelow = floor - rect.bottom - gap - 12;
-    const spaceAbove = rect.top - gap - 12;
+    const card = button.closest(".board-card");
+    let ceiling = 12;
+    if (card) {
+      for (const heading of card.querySelectorAll("h1, h2")) {
+        const headingBox = heading.getBoundingClientRect();
+        if (headingBox.bottom < rect.top) ceiling = Math.max(ceiling, headingBox.bottom + 12);
+      }
+    }
+    const spaceAbove = rect.top - gap - ceiling;
     const openUp = spaceBelow < 328 && spaceAbove > spaceBelow;
     const maxHeight = Math.max(148, Math.min(320, openUp ? spaceAbove : spaceBelow));
     setBox({
@@ -201,7 +210,7 @@ export function ServiceSelect({
                   >
                     <span>{String(index + 1).padStart(2, "0")}</span>
                     <strong>{option.label}</strong>
-                    {isSelected ? <em>Selected</em> : <i aria-hidden>↗</i>}
+                    {isSelected ? <em>Selected</em> : <i aria-hidden><ArrowMark /></i>}
                   </button>
                 );
               })}

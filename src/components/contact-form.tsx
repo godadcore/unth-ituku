@@ -3,6 +3,7 @@
 import { FormEvent, useState } from "react";
 import { ServiceSelect } from "@/components/service-select";
 import { useSiteContent } from "@/components/content-provider";
+import { ArrowMark } from "@/components/arrow-mark";
 
 export function ContactForm() {
   const { hospital, services } = useSiteContent();
@@ -42,7 +43,7 @@ export function ContactForm() {
       <div className="contact-form-actions">
         <button type="submit" className="cta-pill dark">
           Open an email
-          <span aria-hidden>↗</span>
+          <span aria-hidden><ArrowMark /></span>
         </button>
         <p>
           {sent

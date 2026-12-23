@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState } from "react";
 import { useSiteContent } from "@/components/content-provider";
+import { ArrowMark } from "@/components/arrow-mark";
 
 const reasons = [
   {
@@ -71,7 +72,7 @@ export function VisitPlanner() {
           </article>
           <a href={hospital.phoneHref} className="cta-pill dark">
             Call {hospital.phoneDisplay}
-            <span aria-hidden>↗</span>
+            <span aria-hidden><ArrowMark /></span>
           </a>
         </div>
       </div>

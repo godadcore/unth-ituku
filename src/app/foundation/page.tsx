@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { FilmFrame } from "@/components/film-frame";
 import { getSiteContent } from "@/lib/cms";
+import { ArrowMark } from "@/components/arrow-mark";
 
 export const metadata: Metadata = {
   title: "UNTH Foundation",
@@ -65,7 +66,7 @@ export default async function FoundationPage() {
         </p>
         <a href="https://unthfoundation.org/" className="cta-pill dark" style={{ marginTop: 18 }}>
           Open the foundation site
-          <span aria-hidden>↗</span>
+          <span aria-hidden><ArrowMark /></span>
         </a>
       </section>
     </main>

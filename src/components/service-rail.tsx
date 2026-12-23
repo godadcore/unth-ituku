@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { RailArrow } from "@/components/rail-arrow";
 import { useSiteContent } from "@/components/content-provider";
+import { ArrowMark } from "@/components/arrow-mark";
 
 const art: Record<string, string> = {
   emergency: "/art/emergency.png",
@@ -60,7 +61,7 @@ export function ServiceRail() {
                   </>
                 ) : null}
               </span>
-              {open ? <span className="service-arrow" aria-hidden>↗</span> : null}
+              {open ? <span className="service-arrow" aria-hidden><ArrowMark /></span> : null}
             </Link>
           );
         })}

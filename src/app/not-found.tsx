@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowMark } from "@/components/arrow-mark";
 
 export default function NotFound() {
   return (
@@ -18,11 +19,11 @@ export default function NotFound() {
         <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
           <Link href="/" className="cta-pill dark">
             Back home
-            <span aria-hidden>↗</span>
+            <span aria-hidden><ArrowMark /></span>
           </Link>
           <Link href="/contact" className="cta-pill">
             Contact
-            <span aria-hidden>↗</span>
+            <span aria-hidden><ArrowMark /></span>
           </Link>
         </div>
       </section>

@@ -28,7 +28,10 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  background: #0c3b1c;
+}
 
 html,
 body,
@@ -47,6 +50,8 @@ body {
   background:
     radial-gradient(circle at 18% 0%, rgba(255, 255, 255, 0.22), transparent 34%),
     linear-gradient(180deg, #2f8a38 0%, #166719 42%, #0c3b1c 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
   color: var(--ink);
   font-family: var(--font-jakarta), sans-serif;
 }
@@ -103,12 +108,21 @@ a { color: inherit; }
 }
 
 .board-canvas {
-  width: min(1180px, calc(100% - 28px));
-  margin: 0 auto;
-  padding: 22px 0 28px;
+  width: 100%;
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: 22px 1.25rem 28px;
   display: flex;
   flex-direction: column;
   gap: 18px;
+}
+
+@media (min-width: 40rem) {
+  .board-canvas { padding-inline: 2rem; }
+}
+
+@media (min-width: 64rem) {
+  .board-canvas { padding-inline: 3rem; }
 }
 
 .board,
@@ -356,7 +370,7 @@ a { color: inherit; }
   width: 80%;
   background: var(--green-deep);
   color: white;
-  padding: 18px 18px 24px;
+  padding: 18px 20px 24px;
   display: flex;
   flex-direction: column;
   border-radius: 28px 0 0 28px;
@@ -431,6 +445,12 @@ a { color: inherit; }
 .cta-pill.dark span {
   background: white;
   color: var(--green);
+}
+
+.cta-pill span svg,
+.service-arrow svg,
+.service-select-option i svg {
+  display: block;
 }
 
 .cta-pill.outline {
@@ -649,6 +669,7 @@ a { color: inherit; }
   color: rgba(22, 103, 25, 0.08);
   pointer-events: none;
   white-space: nowrap;
+  overflow: hidden;
 }
 
 .about-card { position: relative; min-height: 520px; }
@@ -2086,7 +2107,7 @@ a { color: inherit; }
   .hero-card,
   .about-card,
   .about-photo { min-height: auto; }
-  .hero-grid { min-height: auto; padding: 8px 16px 72px; }
+  .hero-grid { min-height: auto; padding: 8px 20px 72px; }
   .hero-card h1,
   .hero-side h2,
   .people-layout h2 { max-width: none; }
@@ -2115,7 +2136,7 @@ a { color: inherit; }
   .story-handle { display: none; }
   .story-shift { display: flex; }
   .footer-panel {
-    padding: 22px 18px;
+    padding: 22px 20px;
     gap: 16px;
   }
   .footer-panel .display { font-size: 22px !important; margin: 12px 0 6px !important; }
@@ -2125,8 +2146,8 @@ a { color: inherit; }
   }
   .footer-meta { gap: 4px; }
   .board-canvas {
-    width: min(1180px, calc(100% - 20px));
-    padding: 12px 0 18px;
+    padding-top: 12px;
+    padding-bottom: 18px;
     gap: 12px;
   }
   .soft-card { padding: 20px; }
@@ -2143,7 +2164,7 @@ a { color: inherit; }
   .people-layout,
   .section-card,
   .planner,
-  .story-board { padding: 28px 16px; }
+  .story-board { padding: 28px 20px; }
   .hero-watermark { font-size: 34px; bottom: 12px; }
   .people-rail .person-card:nth-child(n + 2) { display: none; }
   .gallery-grid { grid-template-columns: 1fr; }
@@ -2153,6 +2174,7 @@ a { color: inherit; }
 }
 
 @media (max-width: 699px) {
+  .site-header-inner { padding: 0 20px; }
   .service-board { grid-template-columns: 1fr; }
   .service-card {
     display: grid;

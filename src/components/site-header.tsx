@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useSiteContent } from "@/components/content-provider";
 import { nav, navMenus } from "@/lib/content";
+import { ArrowMark } from "@/components/arrow-mark";
 
 export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
   const pathname = usePathname();
@@ -193,7 +194,7 @@ export function SiteHeader({ embedded = false }: { embedded?: boolean }) {
               <p style={{ margin: 0 }}>Emergency, 24 hours</p>
               <a href={hospital.phoneHref} className="cta-pill" style={{ width: "fit-content" }}>
                 {hospital.phoneDisplay}
-                <span aria-hidden>↗</span>
+                <span aria-hidden><ArrowMark /></span>
               </a>
             </div>
           </div>

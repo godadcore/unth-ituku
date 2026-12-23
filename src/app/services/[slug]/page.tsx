@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { services as fallbackServices } from "@/lib/content";
 import { getSiteContent } from "@/lib/cms";
+import { ArrowMark } from "@/components/arrow-mark";
 
 export function generateStaticParams() {
   return fallbackServices.map((service) => ({ slug: service.slug }));
@@ -39,7 +40,7 @@ async function ServiceDetail({ params }: { params: Promise<{ slug: string }> }) 
           <p className="lead">{service.summary}</p>
           <a href={hospital.phoneHref} className="cta-pill dark" style={{ marginTop: 22 }}>
             Call {hospital.phoneDisplay}
-            <span aria-hidden>↗</span>
+            <span aria-hidden><ArrowMark /></span>
           </a>
         </div>
         <div className="page-hero-photo">
